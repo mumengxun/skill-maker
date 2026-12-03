@@ -1,0 +1,7 @@
+interface:
+  display_name: "Skill Maker"
+  short_description: "把日常流程做成可复用技能，检查脚本、触发条件和交付结果"
+  default_prompt: "使用 $skill-maker 帮我把这个重复流程做成技能，并用一个真实样例验收。"
+
+policy:
+  allow_implicit_invocation: true

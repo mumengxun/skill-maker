@@ -1,0 +1,48 @@
+# CLI 实际读取的配置。任务覆盖、宿主授权和发布决策见 references/08-testing-protocol.md。
+version: 2
+
+defaults:
+  target: doubao          # doubao | claude | codex | portable
+  mode: standard          # lite | standard | deep
+
+scoring:
+  threshold: 94           # 静态门槛，发布另需验收证据
+  bands:
+    C: 60
+    B: 70
+    A: 80
+    S: 88
+    SS: 94
+    SSS: 97
+  weights:
+    structure: 20
+    trigger: 15
+    disclosure: 15
+    executability: 20
+    robustness: 15
+    ux: 10
+    maintainability: 5
+
+modes:
+  lite:
+    max_skill_lines: 150
+    min_references: 0
+    min_scripts: 0
+    require_tests: true
+  standard:
+    max_skill_lines: 500
+    min_references: 1
+    min_scripts: 0
+    require_tests: true
+  deep:
+    max_skill_lines: 500
+    min_references: 3
+    min_scripts: 1
+    require_tests: true
+
+security:
+  scan_secrets: true
+  forbid_patterns:
+    - "curl\\s+[^|]+\\|\\s*(ba)?sh"
+    - "wget\\s+[^|]+\\|\\s*(ba)?sh"
+    - "(?<![\\w.])eval\\("

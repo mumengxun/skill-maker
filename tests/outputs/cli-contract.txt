@@ -1,0 +1,7 @@
+portable valid: 0
+missing link: 1
+syntax error score: blocked
+unknown assertion: fail
+pending evidence: manual
+duplicate policy: rejected
+portable documentation example: 0

@@ -1,0 +1,58 @@
+skill: skill-maker
+cases:
+- id: portable-valid
+  type: functional
+  input: tests/fixtures/contract.txt
+  output: tests/outputs/portable-valid.txt
+  checks:
+  - source_facts:
+    - 'portable valid: 0'
+  - regex: \Aportable\ valid:\ 0\n?\Z
+- id: missing-link
+  type: functional
+  input: tests/fixtures/contract.txt
+  output: tests/outputs/missing-link.txt
+  checks:
+  - source_facts:
+    - 'missing link: 1'
+  - regex: \Amissing\ link:\ 1\n?\Z
+- id: syntax-error-score
+  type: functional
+  input: tests/fixtures/contract.txt
+  output: tests/outputs/syntax-error-score.txt
+  checks:
+  - source_facts:
+    - 'syntax error score: blocked'
+  - regex: \Asyntax\ error\ score:\ blocked\n?\Z
+- id: unknown-assertion
+  type: functional
+  input: tests/fixtures/contract.txt
+  output: tests/outputs/unknown-assertion.txt
+  checks:
+  - source_facts:
+    - 'unknown assertion: fail'
+  - regex: \Aunknown\ assertion:\ fail\n?\Z
+- id: pending-evidence
+  type: functional
+  input: tests/fixtures/contract.txt
+  output: tests/outputs/pending-evidence.txt
+  checks:
+  - source_facts:
+    - 'pending evidence: manual'
+  - regex: \Apending\ evidence:\ manual\n?\Z
+- id: duplicate-policy
+  type: functional
+  input: tests/fixtures/contract.txt
+  output: tests/outputs/duplicate-policy.txt
+  checks:
+  - source_facts:
+    - 'duplicate policy: rejected'
+  - regex: \Aduplicate\ policy:\ rejected\n?\Z
+- id: portable-documentation-example
+  type: functional
+  input: tests/fixtures/contract.txt
+  output: tests/outputs/portable-documentation-example.txt
+  checks:
+  - source_facts:
+    - 'portable documentation example: 0'
+  - regex: \Aportable\ documentation\ example:\ 0\n?\Z
