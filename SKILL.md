@@ -1,51 +1,51 @@
 ---
 name: skill-maker
-description: 创建、改造和评审可重复使用的 Agent Skill。用于“把这个流程做成技能”“给现有技能加验收”“检查这个技能包”等请求。可从口述需求起草 SKILL.md，把输入和独立预期写成测试，用正反例检查触发，或审计脚本、复算交付结果并导出豆包或通用技能包。不用于只执行一次业务任务或普通文案润色。
+description: Create, rework and review reusable Agent Skills. Use when the user asks to turn a recurring workflow into a skill, to add acceptance tests to an existing skill, or to audit a skill package. Drafts SKILL.md from a spoken requirement, records inputs and independently derived expectations as runnable tests, checks triggering with positive and negative cases, audits scripts, re-computes deliverables, and exports a Doubao or portable package. Not for one-off business tasks or ordinary copy-editing.
 license: MIT
 metadata:
   author: "SkillForge"
   runtime: "Python 3.10+ with PyYAML for the bundled command-line tools"
   display_name: "Skill Maker"
-  version: "2.1.4"
+  version: "2.2.0"
   mode: "deep"
   target: "doubao"
 ---
 
 # Skill Maker
 
-把用户反复要做的事写成能复用、能检验的技能。先确定这次是创建、修改，还是只做评审。用户仅要求检查时，在副本中测试并返回问题及证据。
+Turn the work a user repeats into a skill that can be reused and checked. Establish first whether this is a creation, a revision, or a review on its own. If the user only asks for a check, test inside a copy and return the findings with evidence.
 
-## 快速开始
+## Quick start
 
-1. 用一句话复述输入、产物和成功条件。用户已经给了明确样例就开工。只有会改变结果的问题才追问，优先问一个，并给出可用的默认值。
-2. 从最小可用的技能开始。文本规则通常只需要一份说明。重复计算、文件转换或批量校验适合写成脚本。升级旧包时先保存可回退的副本和同一输入在旧版的实际结果。
-3. 创建或升级带业务脚本的可复用技能时，把最小输入和独立推算的预期结果放进新技能的 `tests/fixtures/`，把实际断言写进 `tests/acceptance.yaml`。这样下次改脚本的人也能复测。用户明确限定交付文件时按其要求调整。
-4. 在本工坊目录调用 `python scripts/run_acceptance.py 新技能目录 --start-run 新运行目录`，让业务脚本读取样例，并将结果写入新运行目录中测试清单指定的位置。再调用 `python scripts/run_acceptance.py 新技能目录 --run-dir 新运行目录 --require-run --json`。交付前打开结果核对事实，报告实测通过数、失败数和待确认项。断言格式见[含可运行示例的测试协议](references/08-testing-protocol.md)。
+1. Restate the input, the deliverable and the success condition in one sentence. If the user has already supplied a concrete example, start work. Ask only about points that would change the result, prefer one question, and attach a usable default.
+2. Begin with the smallest skill that works. Text-only rules usually need a single instruction file. Repeated calculation, file conversion or batch validation belongs in a script. When upgrading an older package, first keep a rollback copy and the old version's actual output for the same input.
+3. When creating or upgrading a reusable skill that carries business scripts, put the minimal input and the independently derived expected result into the new skill's `tests/fixtures/`, and the actual assertions into `tests/acceptance.yaml`. Whoever changes the script next can then re-run the same check. Adjust to the user's stated deliverable when they have restricted the files.
+4. From this workshop directory run `python scripts/run_acceptance.py NEW_SKILL --start-run NEW_DIR`, so the business script reads the fixture and writes its output into the new run directory at the location named in the case list. Then run `python scripts/run_acceptance.py NEW_SKILL --run-dir NEW_DIR --require-run --json`. Open the result and verify the facts before delivery, reporting the measured pass count, failure count and pending items. The assertion format is in [the testing protocol](references/08-testing-protocol.md), with a runnable example.
 
-**示例**　用户说“每周都要把几个人的周报合起来，做成技能”。先确认重复条目如何合并（也就是同一事项出现两次时保留哪一条）。若用户只要求“把这周的周报合一下”，直接处理本周材料即可。
+**Example** The user says "I send a weekly round-up of everyone's status notes, make that a skill". First settle how repeated items merge — when the same matter appears twice, which line survives. If the user only asks "merge this week's notes", handle this week's material and stop.
 
-## 从需求到可复用的实现
+## From a request to a reusable implementation
 
-| 需要做什么 | 操作和资料 |
+| What is needed | Action and material |
 | --- | --- |
-| 听清模糊需求 | 记下使用人、触发语、输入、产物、成功标准和禁区。有多个合理方案时说明选择。见[访谈协议](references/01-intake-protocol.md)和[领域问句](assets/questionnaires/intake-question-bank.md)。 |
-| 拆分复杂任务 | 按工作流、知识、工具、审核或编排选择骨架；记录会造成错误或返工的风险。见[架构模式](references/03-architecture-patterns.md)和[预演问题](assets/questionnaires/premortem-question-bank.md)。 |
-| 选工具和权限 | 查询当前宿主实际提供的工具。沿用用户已授权的目的和范围；跨账号、上传资料、覆盖其他项目等新增影响先确认。见[能力选择](references/02-capability-selection.md)和[权限处理](references/09-security-and-permissions.md)。 |
-| 写技能包 | 先确定公开格式和目标平台，再写脚本和简短入口。见[写作标准](references/05-authoring-standard.md)、[描述写法](references/04-description-writing.md)和[脚本与资产](references/06-scripts-and-assets.md)。 |
-| 验收、评分与交付 | 使用[测试协议](references/08-testing-protocol.md)和[评分说明](references/07-quality-rubric.md)。维护已有技能时见[版本和交付](references/10-evolution-and-delivery.md)。公开规范出处见[设计依据](references/11-research-notes.md)。 |
+| Listen through a vague request | Record the operator, trigger phrases, input, deliverable, success criteria and forbidden ground. Explain the choice when several options are equally sound. See the [intake protocol](references/01-intake-protocol.md) and the [question bank](assets/questionnaires/intake-question-bank.md). |
+| Split a complex task | Choose a skeleton by workflow, knowledge, tool, review or orchestration; record the risks that would cause errors or rework. See [architecture patterns](references/03-architecture-patterns.md) and the [pre-mortem questions](assets/questionnaires/premortem-question-bank.md). |
+| Choose tools and permissions | Query what the current host actually offers. Reuse the purpose and scope the user has already authorised; confirm new effects such as another account, uploading material or overwriting another project. See [capability selection](references/02-capability-selection.md) and [permissions](references/09-security-and-permissions.md). |
+| Write the package | Settle the public format and the target platform first, then write scripts and a short entry file. See [the authoring standard](references/05-authoring-standard.md), [description writing](references/04-description-writing.md) and [scripts and assets](references/06-scripts-and-assets.md). |
+| Accept, score and deliver | Use the [testing protocol](references/08-testing-protocol.md) and the [quality rubric](references/07-quality-rubric.md). For an existing skill see [versions and delivery](references/10-evolution-and-delivery.md). The published specifications behind the design are listed in [research notes](references/11-research-notes.md). |
 
-启动时只读当前操作所需的资料。Lite 适合单一、低风险流程；Standard 用于有分支或配套资源的工作；Deep 用于多阶段、有外部依赖或后果重大的任务。输入、计算口径或脚本变化后，用同一批样例复核受影响的输出。
+Read only the material the current operation needs. Lite suits a single low-risk routine; Standard covers work with branches or supporting material; Deep covers multi-stage work with external dependencies or serious consequences. After the input, the calculation basis or a script changes, re-run the affected outputs against the same sample set.
 
-## 命令
+## Commands
 
-在本技能根目录运行下面的命令。Python 工具依赖见 `requirements.txt`。缺少依赖时，可在项目虚拟环境中运行 `python -m pip install -r requirements.txt`。用户仅授权读取时，先完成能手工核验的部分。
+Run these from the root of this skill. The Python tools' dependencies are listed in `requirements.txt`; when they are missing, run `python -m pip install -r requirements.txt` inside a project virtual environment. If the user has authorised reading only, complete the part that can be verified by hand.
 
-第一次试用可从技能目录执行 `python tests/check_cli.py ../skill-maker-check-001`，它会在全新的兄弟目录保存这次的实际结果。
+For a first trial, run `python tests/check_cli.py ../skill-maker-check-001` from the skill directory; it saves this run's actual results in a fresh sibling directory.
 
-创建新技能时，下面的命令把草稿和 ZIP 放在工坊目录外。先运行第一条，在新技能中补全业务规则、输入和验收用例，再运行后面的检查和打包命令。
+When creating a new skill, the commands below keep drafts and the ZIP outside the workshop directory. Run the first line, fill in the business rules, inputs and acceptance cases in the new skill, then run the remaining checks and the packaging command.
 
 ```text
-python scripts/init_skill.py meeting-actions --path ../skill-maker-work/drafts --display-name 会议待办 --mode lite --target doubao
+python scripts/init_skill.py meeting-actions --path ../skill-maker-work/drafts --display-name "Meeting actions" --mode lite --target doubao
 python scripts/validate_skill.py ../skill-maker-work/drafts/meeting-actions --json
 python scripts/lint_description.py ../skill-maker-work/drafts/meeting-actions
 python scripts/score_skill.py ../skill-maker-work/drafts/meeting-actions --format json
@@ -54,17 +54,17 @@ python scripts/audit_all.py ../skill-maker-work/drafts --format json
 python scripts/package_skill.py ../skill-maker-work/drafts/meeting-actions ../skill-maker-work/meeting-actions.zip --profile standard
 ```
 
-初始化只提供待编写的骨架。填入本任务的步骤、正反例和验收规则，完成后再执行检查。存档复核可重复运行。要验证本轮结果，先用 `run_acceptance.py SKILL --start-run NEW_DIR` 建立新的运行目录，用真实入口生成结果，再使用 `--run-dir NEW_DIR --require-run --json` 验收。本体自检可直接运行 `python tests/check_cli.py NEW_DIR`，它将新建临时技能并验证七种正常或错误结果。执行第三方技能前先审阅脚本和写入目标。
+Initialisation supplies a skeleton to be filled in, nothing more. Add this task's steps, positive and negative examples and acceptance rules, then run the checks. Archived reviews can be repeated. To verify the current round, first create a new run directory with `run_acceptance.py SKILL --start-run NEW_DIR`, generate output through the real entry point, then accept with `--run-dir NEW_DIR --require-run --json`. The self-check runs as `python tests/check_cli.py NEW_DIR`, which builds a temporary skill and verifies seven correct and deliberately wrong outcomes. Read a third-party skill's scripts and write targets before executing it.
 
-## 输出契约
+## Output contract
 
-创建和改造时交付可导入的技能目录、调用示例、依赖以及本轮证据。评审时按影响从大到小列出文件位置、复现输入、预期、实际和建议。批量审计时逐包显示出错环节。将静态得分、独立功能测试和宿主实测分别记录；标明测试使用的宿主和版本，保留失败记录供下一轮复查。
+For creation and rework, deliver the importable skill directory, a calling example, dependencies and this round's evidence. For a review, list file locations, reproducing input, expectation, actual result and recommendation in descending order of impact. For a bulk audit, show the failing stage for each package. Record the static score, the independent functional test and the host observation separately; state the host and version used, and keep failing records for the next round.
 
-**失败处理**　校验报错先修复再评分。源数据缺失时标注“未提供”；统计结论从原表重算，摘要中的时间、负责人和承诺须能在原文定位。验收条件拼错、结果过期或待人工判断时，结果保持未通过或待验证。对同一问题反复修复仍无改善时，报告当前证据和具体阻碍。
+**Failure handling** Fix validation errors before scoring. Mark missing source data as "not supplied"; recompute figures from the original table, and make sure every time, owner and commitment in a summary can be located in the source text. When an acceptance condition is misspelt, a result is stale or a judgement needs a human, the outcome stays failing or unverified. If repeated fixes leave the same problem unresolved, report the current evidence and the specific obstruction.
 
-## 验证清单
+## Verification checklist
 
-- [ ] 用正常入口完成至少一个本轮样例，并用独立输入复核可计算事实。
-- [ ] 一个有针对性的错误样例能使检查失败；涉及覆盖时已验证原文件和恢复办法。
-- [ ] 变更触发描述时同时测试应触发和相邻的非触发请求。跨平台交付分别记录格式通过、客户端识别、显示名和实际调用。
-- [ ] 声称升级改善效果时，用同一批输入比较旧版、新版或未启用技能的基线，给出实际差异及样本数。
+- [ ] At least one case from this round has been completed through the normal entry point, and any computable fact has been re-checked against independent input.
+- [ ] A deliberately wrong case makes the check fail; where overwriting is involved, the original file and the recovery path have been verified.
+- [ ] When the trigger description changes, both the requests that should fire and the neighbouring requests that should not have been tested. Cross-platform delivery records format compliance, client recognition, display name and the actual invocation separately.
+- [ ] Any claim that an upgrade improved the result is backed by the same inputs run against the old version, the new version or a baseline without the skill, with the actual difference and sample count.

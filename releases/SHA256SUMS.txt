@@ -1,2 +1,2 @@
-a5eae31c648cd840981443631a969b409f7f0cdf88d8d5bb51a430a716c2d05d  Skill-Maker-2.1.4-standard.zip
-65e978fc8e87f3d46d0fda1fdea3b1978bc98d6801d2dcd24d8bc6bc0a68ea07  Skill-Maker-2.1.4-doubao.zip
+5567ebcb5ac678e6ed8bffd728969b094e59a4969edaec4cec96f636d41db94e  Skill-Maker-2.2.0-doubao.zip
+ff67a9eeaa6401b802a3c66246b051439e350839c91285eb55541d07c5a4957c  Skill-Maker-2.2.0-standard.zip

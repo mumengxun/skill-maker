@@ -1,75 +1,75 @@
-# 领域问句库
+# Domain question bank
 
-> 用法：先按领域取 3–5 个问题，再按「影响面 × 不可推断性」排序，每轮最多问 3 个。每个问题都已带括号白话解释，可直接用。
+> How to use: pick three to five questions for the domain, rank them by "how much the answer changes the result" × "how little you could have guessed it", and ask at most three per turn. Each question carries its own plain-language gloss, so it can be used as written.
 
-## 1. 写作 / 内容
+## 1. Writing and content
 
-1. 这个东西写给谁看？（也就是最终读它的人，是客户、领导、同事，还是发布到公开平台？）
-2. 你希望读者看完做什么？（下单、转发、回复、记住某个点，还是只是了解？）
-3. 有没有必须保留的原话或数据？（也就是不能改动的句子、数字、品牌名。）
-4. 语气更接近哪一种：专业、轻松、煽动、克制？（可以给一个你喜欢的例子。）
-5. 长度上限是多少？（比如小红书 800 字内、公众号 2000 字左右。）
-6. 有哪些词绝对不能出现？（行业禁用词、竞品名、平台违禁词。）
+1. Who is this for? (The person who ends up reading it: a client, a manager, a colleague, or a public audience.)
+2. What should the reader do once they have read it? (Buy, share, reply, remember one point, or simply understand?)
+3. Is there wording or data that must survive untouched? (Sentences, figures, brand names that may not be altered.)
+4. Which tone is closest: professional, relaxed, rousing, restrained? (Ask for an example they like.)
+5. What is the length limit? (Social post under 800 words, article around 2,000.)
+6. Which words must never appear? (Industry bans, competitor names, platform-prohibited terms.)
 
-## 2. 办公流程
+## 2. Office workflow
 
-1. 这件事现在是谁在做、多久做一次？（每天、每周、每个项目一次？）
-2. 输入一般长什么样？（录音、聊天记录、Excel、邮件、截图？）
-3. 现在最耗时间的是哪一步？（找信息、整理、写、核对、发？）
-4. 做完之后交给谁、进入哪个环节？（自己留存、发群、进系统？）
-5. 有没有固定的模板或格式要求？（公司模板、字段、审批流。）
-6. 出错会有什么后果？（返工、被退回、影响客户、合规风险。）
+1. Who does this today, and how often? (Daily, weekly, once per project?)
+2. What does the input usually look like? (Recording, chat log, spreadsheet, email, screenshot?)
+3. Which step takes the most time now? (Finding information, tidying, writing, checking, sending?)
+4. Who receives it, and where does it go next? (Kept locally, posted to a channel, entered into a system?)
+5. Is there a fixed template or format? (Company template, required fields, approval route.)
+6. What happens when it goes wrong? (Rework, rejection, a client affected, a compliance problem.)
 
-## 3. 数据分析
+## 3. Data analysis
 
-1. 数据从哪来、多久更新一次？（导出 CSV、数据库、手工录入？）
-2. 一行代表什么？（一个订单、一个客户、一天？）
-3. 你最想回答的三个问题是什么？（例如：哪个渠道转化最高？）
-4. 有没有已知的脏数据？（缺失、重复、单位不统一、异常值。）
-5. 结果给谁看、用来做什么决定？（选品、投放、考核、汇报？）
-6. 要不要图表？偏好哪种？（折线、柱状、漏斗、地图。）
+1. Where does the data come from, and how often is it refreshed? (CSV export, database, manual entry?)
+2. What does one row represent? (An order, a customer, a day?)
+3. Which three questions do you most want answered? (For example: which channel converts best?)
+4. Is the data known to be dirty? (Missing values, duplicates, mixed units, outliers.)
+5. Who reads the result, and what decision does it drive? (Range selection, spend, performance review, reporting?)
+6. Do you want charts, and which kind? (Line, bar, funnel, map.)
 
-## 4. 销售 / 营销
+## 4. Sales and marketing
 
-1. 卖的是什么、单价大概多少？（决定话术的详细程度。）
-2. 客户是谁、最在意什么？（省钱、省时间、合规、面子、增长？）
-3. 客户现在用什么替代方案？（竞品、手工、外包、不做。）
-4. 转化动作是什么？（加微信、留资、下单、到店、预约。）
-5. 有没有成功案例或数据可以用？（没有就写「待补充」，不要编。）
-6. 平台有什么限制？（违禁词、导流限制、图片规格。）
+1. What is being sold, and roughly at what price? (This sets how detailed the pitch should be.)
+2. Who is the customer, and what do they care about most? (Saving money, saving time, compliance, status, growth?)
+3. What do they use instead today? (A competitor, manual work, an agency, nothing.)
+4. What is the conversion action? (Message you, leave details, order, visit, book.)
+5. Are there real cases or figures to use? (If not, write "to be supplied" — never invent.)
+6. What does the platform restrict? (Prohibited claims, outbound-link rules, image sizes.)
 
-## 5. 人事 / 招聘
+## 5. People and hiring
 
-1. 招什么岗位、什么级别？（决定问题难度与考察维度。）
-2. 最看重哪三项能力？（专业、沟通、稳定性、抗压、学习？）
-3. 有没有必须考察的硬条件？（证书、年限、行业背景。）
-4. 面试多长时间、几轮？（决定题目数量。）
-5. 需要结构化评分表吗？（也就是每个候选人按同一组维度打分。）
-6. 有哪些不能问的问题？（年龄、婚育、隐私、歧视性内容。）
+1. Which role and which level? (This sets the difficulty and the dimensions.)
+2. Which three abilities matter most? (Expertise, communication, stability, resilience, learning.)
+3. Are there hard requirements? (Certification, years of experience, industry background.)
+4. How long is the interview, and how many rounds? (This sets the number of questions.)
+5. Do you need a structured scorecard? (Every candidate scored on the same dimensions.)
+6. Which questions are off limits? (Age, family plans, privacy, anything discriminatory.)
 
-## 6. 教育 / 培训
+## 6. Education and training
 
-1. 学习者是谁、基础如何？（零基础、有经验、混合？）
-2. 学完要能做什么？（通过考试、完成作品、上手工作。）
-3. 总时长和每次时长是多少？（决定拆分粒度。）
-4. 有没有必须覆盖的考点/知识点？
-5. 偏好什么形式？（讲解、练习、案例、项目、讨论。）
-6. 怎么判断学会了？（测验、作业、实操、答辩。）
+1. Who are the learners, and what is their starting point? (Beginner, experienced, mixed.)
+2. What should they be able to do at the end? (Pass an exam, finish a piece of work, do the job.)
+3. What is the total length, and the length of each session? (This sets the granularity.)
+4. Which topics or exam points must be covered?
+5. Which format do they prefer? (Lecture, practice, case, project, discussion.)
+6. How is learning judged? (Quiz, assignment, practical task, presentation.)
 
-## 7. 生活服务
+## 7. Everyday services
 
-1. 在哪个城市/区域、几个人？（决定推荐范围与预算。）
-2. 预算大概多少？（人均或总价，含不含交通。）
-3. 有没有硬性条件？（忌口、无障碍、亲子、宠物、营业时间。）
-4. 更看重什么？（距离、评分、环境、性价比、出片。）
-5. 什么时候去、玩多久？（决定行程密度。）
-6. 要不要备选方案？（下雨、排队、临时关门。）
+1. Which city or area, and how many people? (This sets the range and the budget.)
+2. What is the budget? (Per head or total, transport included or not.)
+3. Are there hard constraints? (Dietary needs, step-free access, children, pets, opening hours.)
+4. What matters more? (Distance, rating, atmosphere, value, photogenic.)
+5. When, and for how long? (This sets the density of the itinerary.)
+6. Do you want a fallback plan? (Rain, queues, a place closing unexpectedly.)
 
-## 8. 技术 / 工具
+## 8. Technical and tooling
 
-1. 你现在的工作流是什么？（手工步骤、用的软件、文件在哪。）
-2. 最痛的是哪一步？（重复、易错、慢、找不到。）
-3. 运行环境是什么？（Windows、macOS、Linux、云端；有没有 Python。）
-4. 有没有不能动的约束？（不能联网、不能用某软件、必须留痕。）
-5. 输出要给谁用？（人看、程序读、导入另一个系统。）
-6. 失败时你能接受什么？（重试、跳过、报错停止、人工接管。）
+1. What is your workflow now? (Manual steps, the software used, where the files live.)
+2. Which step hurts most? (Repetitive, error-prone, slow, impossible to find.)
+3. What is the runtime? (Windows, macOS, Linux, cloud; is Python available?)
+4. Are there constraints you cannot move? (No network, a banned application, an audit trail required.)
+5. Who consumes the output? (A person reads it, a program parses it, another system imports it.)
+6. What is acceptable when it fails? (Retry, skip, stop with an error, hand over to a person.)

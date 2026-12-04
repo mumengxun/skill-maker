@@ -1,50 +1,50 @@
-# 预演式提问库（Pre-mortem）
+# Pre-mortem question bank
 
-> 用法：假设技能上线一个月后彻底失败，从下面 12 个角度找原因，每个至少写一条对策。能在 S2 解决的，不留到 S6。
+> How to use: assume the skill has failed completely one month after release, find the reason from each angle below, and write at least one countermeasure per angle. Anything that can be settled at selection time (S2) is not left to delivery (S6).
 
-## 1. 触发
+## 1. Triggering
 
-1. 用户说了这句话，但技能没被加载，最可能因为什么？（描述缺关键词、太抽象、被别的技能抢走。）
-2. 不该加载的时候加载了，最可能因为什么？（描述太宽、和通用写作/搜索技能重叠。）
-3. 用户换一种说法还会触发吗？（口语、错别字、英文混写。）
+1. The user said the words, the skill did not load. Why? (Missing keywords in the description, too abstract, stolen by another skill.)
+2. It loaded when it should not have. Why? (Description too broad, overlapping with a general writing or search skill.)
+3. Would a different phrasing still fire it? (Casual speech, typos, mixed language.)
 
-## 2. 输入
+## 2. Input
 
-4. 用户给的材料格式和预期不一样，会怎样？（PDF 当 Word、GBK 当 UTF-8、扫描件当文本。）
-5. 输入太大或太小，会怎样？（1 小时录音、10 万行 CSV、只有一句话。）
-6. 关键信息缺失，技能会硬编还是停下来问？（人名、日期、金额、收件人。）
+4. The material arrives in a different format from the one expected. Then what? (PDF treated as Word, GBK treated as UTF-8, a scan treated as text.)
+5. The input is far too large, or far too small. Then what? (A one-hour recording, a 100,000-row CSV, a single sentence.)
+6. Key information is missing. Does the skill invent it or stop and ask? (Name, date, amount, recipient.)
 
-## 3. 输出
+## 3. Output
 
-7. 产出的东西用户不愿意直接用，最可能因为什么？（太长、太虚、格式不对、语气不对。）
-8. 输出里出现编造内容，最可能在哪一步？（总结、补全、翻译、举例。）
-9. 用户要改一处，会不会牵一发动全身？（结构耦合、模板不清晰。）
+7. The user will not send the result as it stands. Why? (Too long, too vague, wrong format, wrong tone.)
+8. Fabricated content appears in the output. At which step? (Summarising, filling gaps, translating, giving examples.)
+9. The user changes one thing and everything else moves. Why? (Coupled structure, unclear template.)
 
-## 4. 执行
+## 4. Execution
 
-10. 脚本在目标环境跑不起来，最可能因为什么？（依赖、路径、编码、权限、Shell 差异。）
-11. 中途某一步失败了，技能会不会静默跳过？（没有退出码、没有检查点、异常被吞。）
+10. The script will not run on the target machine. Why? (Dependencies, paths, encoding, permissions, shell differences.)
+11. A step fails halfway. Does the skill skip it silently? (No exit code, no checkpoint, a swallowed exception.)
 
-## 5. 权限与安全
+## 5. Permission and security
 
-12. 技能会不会读到不该读的数据、发到不该发的地方？（目录范围、网络、日志、第三方工具。）
-13. 用户在宿主中授权特定用途后，高风险动作还有没有单独确认？（删除、发布、转账。）
+12. Could the skill read data it should not, or send it somewhere it should not go? (Directory scope, network, logs, third-party tools.)
+13. Once the user has authorised a purpose on the host, are high-risk actions still confirmed separately? (Deletion, publication, transfer.)
 
-## 6. 维护
+## 6. Maintenance
 
-14. 三个月后要改一个规则，会不会找不到在哪改？（正文与参考文档重复、脚本与说明脱节。）
-15. 平台字段或工具升级，技能会不会整体失效？（硬编码字段、依赖旧接口。）
+14. Three months from now, will anyone find where to change a rule? (Body and references duplicating each other, script and manual drifting apart.)
+15. The platform fields or the tools change. Does the whole skill stop working? (Hard-coded fields, dependence on an old interface.)
 
-## 输出格式
+## Output format
 
 ```markdown
-| # | 失败场景 | 概率 | 影响 | 对策 | 验证方式 |
+| # | Failure scenario | Likelihood | Impact | Countermeasure | How it is verified |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 描述太抽象，触发不到 | 中 | 高 | 加入 5 个用户原话 | 5 正 3 负触发测试 |
+| 1 | Description too abstract to fire | medium | high | Add five phrases in the user's words | Five positive, three negative trigger cases |
 ```
 
-## 使用规则
+## Rules of use
 
-- 至少覆盖 8 个角度，不能只写「测试不充分」。
-- 每条对策要能落到文件：改描述、加检查、加脚本、加模板、加权限门。
-- 对策在 S4 落实，在 S6 验证；没验证的不算解决。
+- Cover at least eight angles; "testing was insufficient" is not an answer.
+- Every countermeasure must land in a file: change the description, add a check, add a script, add a template, add a permission gate.
+- Countermeasures are implemented at layout time (S4) and verified at delivery (S6). Unverified is unresolved.

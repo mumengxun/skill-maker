@@ -1,69 +1,69 @@
-# 示例：一个 Lite 技能（邮件语气转换）
+# Example: a Lite skill (email tone shift)
 
-> 用途：展示「单文件技能」最低但完整的写法。将围栏里的内容保存为 email-tone-shift/SKILL.md，即可在便携目录中校验。要为豆包生成中文面板，使用初始化命令的 doubao 目标。
+> Purpose: the smallest complete single-file skill. Save the fenced block as `email-tone-shift/SKILL.md` and it validates as a portable package. For a Chinese display panel in Doubao, initialise with the `doubao` target instead.
 
 ```markdown
 ---
 name: email-tone-shift
-description: 把一封邮件改写成指定语气，保留事实、称呼、数字和承诺不变，输出可直接发送的版本。当用户说“把这封邮件改客气点”“改成强势但不失礼”“给客户/老板/同事发”，或粘贴邮件正文要求调整语气时使用。不用于从零写邮件、翻译邮件或代写涉及法律承诺的正式函件。
+description: Rewrite an email in a named tone while keeping every fact, salutation, number and commitment unchanged, and return a version that can be sent as it is. Use when the user says "make this email politer", "firm but not rude", "send it to a client or to my manager", or pastes an email body and asks for a different tone. Not for writing an email from scratch, translating one, or drafting formal correspondence that carries legal commitments.
 license: MIT
 metadata:
-  display_name: "邮件语气转换"
+  display_name: "Email tone shift"
   target: "portable"
   version: "1.0.0"
 ---
 
-# 邮件语气转换
+# Email tone shift
 
-## 快速开始
+## Quick start
 
-1. 粘贴原邮件，说明目标语气（客气 / 直接 / 强势 / 安抚）。
-2. 确认收件人身份（客户、老板、同事、供应商）。
-3. 得到改写版 + 3 条改动说明。
+1. Paste the original email and name the target tone: polite, direct, firm, reassuring.
+2. State who the recipient is: client, manager, colleague, supplier.
+3. Receive the rewritten email plus three notes on what changed.
 
-## 输入
+## Input
 
-- 原邮件正文（必需，纯文本）
-- 目标语气（必需，四选一或自定义）
-- 收件人身份（必需）
-- 必须保留的内容（可选：数字、截止时间、承诺）
+- The original body (required, plain text)
+- The target tone (required: one of four, or your own)
+- The recipient's role (required)
+- Anything that must survive verbatim (optional: figures, deadlines, commitments)
 
-## 工作流
+## Procedure
 
-1. 提取事实：称呼、诉求、数字、时间、承诺、下一步。
-2. 判断原语气问题：太硬、太软、太长、指责、模糊。
-3. 改写：先改称呼与开头，再改请求句，最后改结尾。
-4. 自检：事实是否变了？有没有新增承诺？是否超过原长度 1.2 倍？
-5. 输出改写版 + 改动说明。
+1. Extract the facts: salutation, request, figures, dates, commitments, next step.
+2. Diagnose the tone: too blunt, too soft, too long, accusatory, vague.
+3. Rewrite in order — salutation and opening, then the request, then the close.
+4. Self-check: has any fact changed? Has a new commitment appeared? Is it longer than 1.2 times the original?
+5. Output the rewrite plus the change notes.
 
-## 输出契约
+## Output contract
 
-- 一段可直接发送的邮件正文
-- 3 条「改了什么 / 为什么」
-- 若发现原邮件有事实缺口，单列「需你确认」
+- One email body, ready to send
+- Three notes in the form "what changed / why"
+- A separate "needs your confirmation" list if the original had a gap
 
-## 示例
+## Example
 
-正例：把「你赶紧把方案给我」改成「麻烦您尽快把方案发给我，谢谢」，并说明「把命令句改为请求句，保留原文的紧迫感」。
+Good: "Get me the proposal now" becomes "Could you send me the proposal as soon as you can? Thanks." — with the note "command turned into a request; the urgency in the original is kept".
 
-反例：为了客气加了「如有不便请随时告知，我们完全理解」，但原邮件没有这个承诺，属于新增内容。
+Bad: adding "do let me know if this is inconvenient, we completely understand" when the original promised nothing of the kind. That is new content, not a change of tone.
 
-## 失败处理
+## Failure handling
 
-- 没给收件人身份：按「同事」默认，并提示可改。
-- 原文含法律承诺：只做语气调整，提示「建议法务确认」。
-- 原文超长（>2000 字）：先给摘要版，再问是否全文改写。
+- No recipient given: assume a colleague, and say so.
+- The original carries a legal commitment: change the tone only, and suggest a legal review.
+- The original is very long (over 2,000 words): offer a summary version first, then ask whether to rewrite the whole text.
 
-## 验证清单
+## Verification checklist
 
-- [ ] 事实、数字、时间、承诺未变
-- [ ] 没有新增承诺
-- [ ] 语气符合目标
-- [ ] 长度未超过原文 1.2 倍
+- [ ] Facts, figures, dates and commitments unchanged
+- [ ] No new commitment introduced
+- [ ] Tone matches the target
+- [ ] No longer than 1.2 times the original
 ```
 
-## 为什么它能拿高分
+## Why this scores well
 
-- description 含做什么、何时用、排除边界、真实口语词。
-- 正文短，有输入、流程、输出契约、正反例、失败处理、清单。
-- 单文件即可用，不强行加 references/scripts。
+- The description states what it does, when to use it, what it excludes, and the words users actually say.
+- The body is short but complete: input, procedure, output contract, good and bad examples, failure handling, checklist.
+- One file is enough. References and scripts were not bolted on to look thorough.

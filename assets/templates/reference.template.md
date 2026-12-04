@@ -1,30 +1,30 @@
-# {{参考文档标题}}
+# {{reference document title}}
 
-> 何时读：{{具体场景}}。不读也不影响主流程时，说明它只服务高级用法。
+> Read when: {{the specific situation}}. If the main flow works without it, say that it serves advanced use only.
 
-## 目录
+## Contents
 
-- [1. {{小节1}}](#1-{{小节1}})
-- [2. {{小节2}}](#2-{{小节2}})
-- [3. {{小节3}}](#3-{{小节3}})
+- [1. {{section 1}}](#1-{{section-1}})
+- [2. {{section 2}}](#2-{{section-2}})
+- [3. {{section 3}}](#3-{{section-3}})
 
-## 1. {{小节1}}
+## 1. {{section 1}}
 
-{{内容：规则、字段、流程、示例。一段只讲一件事。}}
+{{Content: rules, fields, procedure, examples. One point per paragraph.}}
 
-## 2. {{小节2}}
+## 2. {{section 2}}
 
-{{内容。需要时给表格：情况 / 做法 / 原因。}}
+{{Content. Add a table where it helps: situation / what to do / why.}}
 
-## 3. {{小节3}}
+## 3. {{section 3}}
 
-{{内容。给一个正例、一个反例。}}
+{{Content. Give one good example and one bad one.}}
 
-## 检查清单
+## Checklist
 
-- [ ] {{本参考涉及的检查项}}
+- [ ] {{a check that belongs to this reference}}
 - [ ] {{…}}
 
-## 来源 / 备注
+## Sources and notes
 
-{{数据来源、版本、适用范围；没有就删掉本节。}}
+{{Data sources, version, scope of application; delete this section if there is nothing to say.}}

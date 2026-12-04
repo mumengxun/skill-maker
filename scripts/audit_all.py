@@ -22,21 +22,21 @@ def audit(root: Path, threshold: float | None = None, *, target: str = "auto",
     cfg = config if config is not None else load_config()
     threshold = score_threshold(cfg["scoring"]["threshold"] if threshold is None else threshold)
     if require_run and runs_root is None:
-        raise ValueError("--require-run 还需要 --runs-root 指向各技能独立运行目录的父目录")
+        raise ValueError("--require-run also needs --runs-root, pointing at the parent of each skill's run directory")
     if runs_root is not None:
         runs_root = Path(runs_root).resolve()
         if not runs_root.is_dir():
-            raise ValueError("--runs-root 指向的目录不存在")
+            raise ValueError("the directory given to --runs-root does not exist")
     rows = []
     root_errors = []
     try:
         if not root.is_dir() or is_link(root):
-            raise ValueError("审计目录不存在或为链接")
+            raise ValueError("the audit directory does not exist or is a link")
         files, links = package_files(root)
-        root_errors.extend(f"跳过链接 {p.relative_to(root)}" for p in links)
+        root_errors.extend(f"skipped link {p.relative_to(root)}" for p in links)
         skills = sorted({p.parent for p in [*files, *links] if p.name == "SKILL.md"})
         if not skills:
-            root_errors.append("没有找到 SKILL.md")
+            root_errors.append("no SKILL.md found")
     except (OSError, ValueError) as exc:
         root_errors.append(str(exc))
         skills = []
@@ -62,9 +62,9 @@ def audit(root: Path, threshold: float | None = None, *, target: str = "auto",
                 row["acceptance"] = proof
                 if not proof["ok"]:
                     row["passed"] = False
-                    row["errors"] = [*row["errors"], proof.get("error") or "任务验收未通过"]
+                    row["errors"] = [*row["errors"], proof.get("error") or "task acceptance did not pass"]
             else:
-                row["acceptance"] = {"ok": False, "error": "结构校验失败，跳过任务验收"}
+                row["acceptance"] = {"ok": False, "error": "structural validation failed; task acceptance skipped"}
         rows.append(row)
     ok = not root_errors and bool(rows) and all(r["passed"] for r in rows)
     return {"root": str(root), "threshold": threshold, "ok": ok, "count": len(rows), "rows": rows,
@@ -72,14 +72,14 @@ def audit(root: Path, threshold: float | None = None, *, target: str = "auto",
 
 
 def to_markdown(result: dict) -> str:
-    lines = [f"# 批量审计：{result['root']}", "",
-             f"- 技能数：{result['count']}",
-             f"- 验收线：{result['threshold']}",
-             f"- 结论：{'全部通过' if result['ok'] else '存在未通过项'}", "",
-             "| 技能 | 展示名 | 模式 | 分数 | 等级 | 错误 | 警告 | 状态 |",
+    lines = [f"# Bulk audit: {result['root']}", "",
+             f"- Skills: {result['count']}",
+             f"- Pass line: {result['threshold']}",
+             f"- Verdict: {'all passed' if result['ok'] else 'failures present'}", "",
+             "| Skill | Display name | Mode | Score | Grade | Errors | Warnings | Status |",
              "| --- | --- | --- | --- | --- | --- | --- | --- |"]
     for row in result["rows"]:
-        status = "通过" if row["passed"] and not row["errors"] else "不通过"
+        status = "pass" if row["passed"] and not row["errors"] else "fail"
         lines.append(
             f"| {row['name']} | {row['display_name']} | {row['mode']} | {row['score']} | "
             f"{row['grade']} | {len(row['errors'])} | {len(row['warnings'])} | {status} |"
@@ -87,7 +87,7 @@ def to_markdown(result: dict) -> str:
     problems = [r for r in result["rows"] if r["errors"]]
     lines.extend(f"- {error}" for error in result["errors"])
     if problems:
-        lines += ["", "## 错误详情", ""]
+        lines += ["", "## Error detail", ""]
         for row in problems:
             lines.append(f"### {row['name']}")
             for err in row["errors"]:
@@ -96,15 +96,15 @@ def to_markdown(result: dict) -> str:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="批量审计技能目录")
+    parser = argparse.ArgumentParser(description="Audit a directory of skills")
     parser.add_argument("root")
     parser.add_argument("--threshold", type=float)
     parser.add_argument("--target", choices=TARGETS, default="auto")
     parser.add_argument("--legacy", action="store_true")
     parser.add_argument("--config", type=Path)
-    parser.add_argument("--acceptance", action="store_true", help="同时核验每份技能的测试计划与产出")
-    parser.add_argument("--require-run", action="store_true", help="要求可溯源的新运行证据")
-    parser.add_argument("--runs-root", type=Path, help="各技能同名运行目录的父目录")
+    parser.add_argument("--acceptance", action="store_true", help="also verify each skill's test plan and output")
+    parser.add_argument("--require-run", action="store_true", help="require traceable evidence from a new run")
+    parser.add_argument("--runs-root", type=Path, help="parent directory holding each skill's run directory")
     parser.add_argument("--format", choices=["md", "json"], default="md")
     args = parser.parse_args()
     try:

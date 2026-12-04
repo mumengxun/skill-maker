@@ -1,4 +1,4 @@
-# CLI 实际读取的配置。任务覆盖、宿主授权和发布决策见 references/08-testing-protocol.md。
+# Configuration actually read by the CLI. Task override, host authorisation and release decisions are in references/08-testing-protocol.md.
 version: 2
 
 defaults:
@@ -6,7 +6,7 @@ defaults:
   mode: standard          # lite | standard | deep
 
 scoring:
-  threshold: 94           # 静态门槛，发布另需验收证据
+  threshold: 94           # static gate; release additionally needs acceptance evidence
   bands:
     C: 60
     B: 70

@@ -1,14 +1,14 @@
-# 评分和证据
+# Scoring and evidence
 
-`score_skill.py` 输出可复算的静态评分、分项依据和校验错误。结构、描述、参考资料、执行说明、脚本检查、易用性和维护性合计 100 分。权重和通过线由配置给出。结构错误即阻止通过；报告中保留错误以及每一项扣分。
+`score_skill.py` returns a reproducible static score, the reasoning behind each band and any validation errors. Structure, description, reference material, execution instructions, script checks, usability and maintainability add up to 100. Weights and the pass line come from the configuration. A structural error blocks a pass outright; the report keeps both the errors and every deduction.
 
-## 验收记录
+## Evidence and what it can support
 
-| 证据来源 | 可支撑的结论 |
+| Source | Conclusion it supports |
 | --- | --- |
-| 静态校验、评分、批量审计 | 已检查入口、平台字段、脚本和文档结构。 |
-| 存档复核 | 当前保存的产物满足列出的断言。 |
-| 本轮独立输入、执行产物与运行记录 | 对此版本、这些输入和这个环境，功能满足已核验的条件。 |
-| 客户端实测、同输入基线 | 对所测平台和样例，记录实际选择、产出正确性、耗时及差异。 |
+| Static validation, scoring, bulk audit | The entry point, platform fields, scripts and document structure have been checked. |
+| Archived acceptance run | The artefacts stored with the package satisfy the listed assertions. |
+| This round's independent input, output and run record | For this version, these inputs and this environment, the function meets the verified conditions. |
+| Client observation, same-input baseline | For the platform and samples tested, the actual selection, output correctness, elapsed time and difference are recorded. |
 
-自评时给出产品版本、环境、命令、样本数与失败项。评审外部发布质量时沿用对方已约定的维度和权重。高分或一次通过不能覆盖尚无证据的维度。负例应能抓住有实际后果的错误，例如合计数不同、缺失事实被补写、待人工项被判完成。保留失败用例，修复后复测。
+When reporting on your own work, give the product version, the environment, the commands, the sample count and the failing items. When reviewing someone else's published quality, use the dimensions and weights they have already agreed. A high score, or a single clean run, cannot cover a dimension with no evidence. A negative case should catch an error with real consequences: a total that differs, a missing fact quietly filled in, a pending item marked complete. Keep the failing cases, and re-test after the fix.

@@ -12,7 +12,7 @@ from typing import Any
 try:
     import yaml
 except ImportError as exc:
-    raise SystemExit("缺少 PyYAML。请使用技能目录中的 requirements.txt 安装运行依赖。") from exc
+    raise SystemExit("PyYAML is missing. Install the runtime dependencies from requirements.txt in the skill directory.") from exc
 
 FRONTMATTER_RE = re.compile(r"\A---[ \t]*\n(.*?)^---[ \t]*(?:\n|\Z)", re.DOTALL | re.MULTILINE)
 TARGETS = ("auto", "doubao", "claude", "codex", "portable")
@@ -36,9 +36,9 @@ class UniqueKeysLoader(yaml.SafeLoader):
         for key_node, _ in node.value:
             key = self.construct_object(key_node)
             if not isinstance(key, (str, int, float, bool, type(None))):
-                raise ValueError(f"YAML 第 {key_node.start_mark.line + 1} 行含无效键")
+                raise ValueError(f"YAML line {key_node.start_mark.line + 1} has an invalid key")
             if key in seen:
-                raise ValueError(f"YAML 第 {key_node.start_mark.line + 1} 行含重复键")
+                raise ValueError(f"YAML line {key_node.start_mark.line + 1} has a duplicate key")
             seen.add(key)
         return super().construct_mapping(node, deep)
 
@@ -48,10 +48,10 @@ def yaml_mapping(text: str) -> dict:
         value = yaml.load(text, Loader=UniqueKeysLoader)
     except yaml.YAMLError as exc:
         mark = getattr(exc, "problem_mark", None)
-        location = f"（第 {mark.line + 1} 行）" if mark else ""
-        raise ValueError(f"YAML 格式错误{location}") from exc
+        location = f" (line {mark.line + 1})" if mark else ""
+        raise ValueError(f"Malformed YAML{location}") from exc
     if not isinstance(value, dict):
-        raise ValueError("YAML 顶层必须是映射")
+        raise ValueError("the YAML root must be a mapping")
     return value
 
 
@@ -60,43 +60,43 @@ def load_config(path: str | Path | None = None) -> dict:
     try:
         cfg = yaml_mapping(read_text(config_path))
         if type(cfg.get("version")) is not int or cfg["version"] not in (1, 2):
-            raise ValueError("配置 version 需要为 1 或 2")
+            raise ValueError("config version must be 1 or 2")
         scoring = cfg["scoring"]
         score_threshold(scoring["threshold"])
         weights = scoring["weights"]
         if set(weights) != set(WEIGHTS) or any(type(w) not in (int, float) or not 0 < w <= 100 for w in weights.values()) or abs(sum(weights.values()) - 100) > 1e-8:
-            raise ValueError("scoring.weights 必须包含七个正数，合计 100")
+            raise ValueError("scoring.weights must hold seven positive numbers summing to 100")
         bands = scoring["bands"]
         if not isinstance(bands, dict) or set(bands) != {"C", "B", "A", "S", "SS", "SSS"}:
-            raise ValueError("scoring.bands 缺少等级")
+            raise ValueError("scoring.bands is missing a grade")
         cutoffs = [score_threshold(bands[g]) for g in ("C", "B", "A", "S", "SS", "SSS")]
         if cutoffs != sorted(set(cutoffs)):
-            raise ValueError("scoring.bands 门槛必须递增")
+            raise ValueError("scoring.bands thresholds must increase")
         for mode in MODES:
             policy = cfg["modes"][mode]
             for key in ("max_skill_lines", "min_references", "min_scripts"):
                 if type(policy[key]) is not int or policy[key] < (1 if key == "max_skill_lines" else 0):
-                    raise ValueError(f"modes.{mode}.{key} 无效")
+                    raise ValueError(f"modes.{mode}.{key} is invalid")
             if type(policy["require_tests"]) is not bool:
-                raise ValueError(f"modes.{mode}.require_tests 应为布尔值")
+                raise ValueError(f"modes.{mode}.require_tests must be a boolean")
         if cfg["defaults"]["mode"] not in MODES or cfg["defaults"]["target"] not in TARGETS[1:]:
-            raise ValueError("defaults.mode 或 defaults.target 无效")
+            raise ValueError("defaults.mode or defaults.target is invalid")
         security = cfg["security"]
         if type(security["scan_secrets"]) is not bool:
-            raise ValueError("security.scan_secrets 应为布尔值")
+            raise ValueError("security.scan_secrets must be a boolean")
         patterns = security["forbid_patterns"]
         if not isinstance(patterns, list) or not all(isinstance(p, str) and p for p in patterns):
-            raise ValueError("security.forbid_patterns 应为正则字符串列表")
+            raise ValueError("security.forbid_patterns must be a list of regular expressions")
         for pattern in patterns:
             re.compile(pattern)
         return cfg
     except (OSError, KeyError, TypeError, ValueError, re.error) as exc:
-        raise ValueError(f"配置文件 {config_path.name} 无效：{exc}") from exc
+        raise ValueError(f"config file {config_path.name} is invalid: {exc}") from exc
 
 
 def score_threshold(value: float) -> float:
     if type(value) not in (int, float) or not 0 <= value <= 100:
-        raise ValueError("评分门槛必须在 0 到 100 之间")
+        raise ValueError("the scoring threshold must lie between 0 and 100")
     return float(value)
 
 STOPWORDS = {
@@ -130,29 +130,29 @@ def load_skill(skill_dir: str | Path) -> dict[str, Any]:
         "error": "",
     }
     if not info["exists"]:
-        info["error"] = f"目录不存在：{root}"
+        info["error"] = f"directory does not exist: {root}"
         return info
     if not info["md_path"].is_file():
-        info["error"] = "缺少 SKILL.md"
+        info["error"] = "SKILL.md is missing"
         return info
     try:
         if is_link(info["md_path"]):
-            raise ValueError("SKILL.md 不可为符号链接")
+            raise ValueError("SKILL.md must not be a symlink")
         info["content"] = read_text(info["md_path"])
     except (OSError, ValueError) as exc:
-        info["error"] = f"无法读取 SKILL.md：{exc}"
+        info["error"] = f"cannot read SKILL.md: {exc}"
         return info
     match = FRONTMATTER_RE.match(info["content"])
     if not match:
-        info["error"] = "缺少 YAML frontmatter 或格式不正确"
+        info["error"] = "YAML frontmatter is missing or malformed"
         return info
     try:
         fm = yaml_mapping(match.group(1))
     except ValueError as exc:
-        info["error"] = f"frontmatter YAML 解析失败：{exc}"
+        info["error"] = f"frontmatter YAML failed to parse: {exc}"
         return info
     if not isinstance(fm, dict):
-        info["error"] = "frontmatter 必须是 YAML 字典"
+        info["error"] = "frontmatter must be a YAML mapping"
         return info
     info["fm"] = fm
     info["body"] = info["content"][match.end():]

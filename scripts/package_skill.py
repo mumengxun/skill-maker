@@ -14,13 +14,13 @@ import yaml
 
 def package(skill, output, profile):
     if is_link(skill) or not skill.is_dir():
-        raise ValueError("源路径须为实际技能目录")
+        raise ValueError("the source path must be a real skill directory")
     skill, output = skill.resolve(), output.resolve()
     if output.is_relative_to(skill) or output.suffix.lower() != ".zip":
-        raise ValueError("输出须为技能目录外的 .zip 文件")
+        raise ValueError("the output must be a .zip outside the skill directory")
     files, links = distribution_files(skill)
     if links:
-        raise ValueError("源包包含链接")
+        raise ValueError("the source package contains links")
     with tempfile.TemporaryDirectory() as temp:
         staged = Path(temp) / skill.name
         for file in files:
@@ -30,7 +30,7 @@ def package(skill, output, profile):
             shutil.copy2(file, dest)
         initial = validate(staged)
         if not initial["ok"]:
-            raise ValueError("源包校验失败：" + " / ".join(initial["errors"]))
+            raise ValueError("source package failed validation: " + " / ".join(initial["errors"]))
         info = load_skill(staged)
         fm = info["fm"]
         native = fm.get("metadata", {}).get("format") == "doubao-native"
@@ -39,7 +39,7 @@ def package(skill, output, profile):
             if profile == "doubao":
                 display = initial["display_name"]
                 if not display or not (staged / "agents/doubao.yaml").is_file():
-                    raise ValueError("豆包适配需先配置展示名和 agents/doubao.yaml")
+                    raise ValueError("the Doubao profile needs a display name and agents/doubao.yaml first")
                 meta.update(target="doubao", format="doubao-native", display_name=display)
                 fm["display_name"] = display
             else:
@@ -49,7 +49,7 @@ def package(skill, output, profile):
             (staged / "SKILL.md").write_text("---\n" + header + "---\n\n" + info["body"].lstrip("\n"), encoding="utf-8", newline="\n")
         report = validate(staged)
         if not report["ok"]:
-            raise ValueError("导出版本校验失败：" + " / ".join(report["errors"]))
+            raise ValueError("the exported package failed validation: " + " / ".join(report["errors"]))
         output.parent.mkdir(parents=True, exist_ok=True)
         with output.open("xb") as stream:
             try:
@@ -70,7 +70,7 @@ def package(skill, output, profile):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="导出标准或豆包适配技能包")
+    parser = argparse.ArgumentParser(description="Export a standard or Doubao-adapted skill package")
     parser.add_argument("skill", type=Path)
     parser.add_argument("new_zip", type=Path)
     parser.add_argument("--profile", choices=["standard", "doubao"], default="standard")

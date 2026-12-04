@@ -1,19 +1,19 @@
-# {{技能名}}的验收记录
+# Acceptance record for {{skill name}}
 
-| 版本 | 测试环境 | 运行 ID | 证据模式 | 日期 |
+| Version | Test environment | Run ID | Evidence mode | Date |
 | --- | --- | --- | --- | --- |
-| {{版本}} | {{平台和模型}} | {{运行 ID 或存档}} | {{本轮／存档}} | {{日期}} |
+| {{version}} | {{platform and model}} | {{run ID or archive}} | {{this round / archived}} | {{date}} |
 
-## 用例结果
+## Case results
 
-| 用例 | 来源输入 | 独立期望 | 实际结果 | 判定 | 证据路径 |
+| Case | Source input | Independent expectation | Actual result | Verdict | Evidence path |
 | --- | --- | --- | --- | --- | --- |
-| {{ID}} | {{路径或原话}} | {{预期}} | {{实测结果}} | {{通过／失败／待观测}} | {{原始输出或记录}} |
+| {{ID}} | {{path or verbatim request}} | {{expected}} | {{measured}} | {{pass / fail / unobserved}} | {{raw output or record}} |
 
-## 分项结论
+## Findings by area
 
-- 结构检查的错误、警告和命令为 {{实测记录}}。
-- 业务事实核验及异常输入处理为 {{原始输入、复算结果、抽查方式}}。
-- 平台观测与对照结果为 {{组别、次数、各组成功数、差值和限制}}。
-- 运行时的权限选择、产生的副作用与恢复情况为 {{实际观察}}。
-- 评分依据、仍待验证的场景和交付结论为 {{结果}}。
+- Structural checks produced {{errors, warnings and commands}}.
+- Business facts and abnormal input handling were verified by {{input, recomputation, sampling method}}.
+- Platform observation and comparison gave {{groups, runs, successes per group, difference, limits}}.
+- Permissions chosen at run time, side effects and recovery were {{observed as}}.
+- Scoring basis, still-unverified scenarios and the delivery conclusion are {{result}}.

@@ -1,15 +1,15 @@
-# 需求访谈
+# Intake
 
-先从用户的话和已有材料提取六项信息：谁用、何时触发、输入、输出、可观察的成功标准和禁区。请求已明确就执行；“你定”表示可以选默认方案，交付时交代所选假设。
+Extract six things from what the user said and from any material they brought: who uses it, when it fires, the input, the output, the observable success condition, and forbidden ground. If the request is already explicit, get on with it. "You decide" means you may choose the default, provided you state the assumption on delivery.
 
-## 值得问的问题
+## Questions worth asking
 
-优先问会改变成果或实际权限的问题。把术语换成使用者见过的例子。同一轮最多三个相关问题，按影响排序；有可用默认值时给出其后果。
+Ask about points that would change the result or the actual permissions. Translate jargon into an example the user has seen. At most three related questions in one turn, ranked by impact; where a default exists, state its consequence.
 
-| 用户原话 | 下一步 |
+| What the user says | What to do next |
 | --- | --- |
-| “做个报表助手” | 问最常收到的表及最终要交给谁，举一个“订单 CSV → 每周销售汇总”的例子。 |
-| “把 A 表按部门合计，输出 Excel，缺部门的单列” | 直接实现，样例同时含正常部门和缺部门的行。 |
-| “帮我看看这个 Skill 怎么样” | 做只读评审；请求中没有改写要求时，修改实验放进临时副本。 |
+| "Make me a report assistant" | Ask which table they receive most often and who the finished report goes to, and offer an example: order CSV → weekly sales summary. |
+| "Total table A by department, output Excel, list rows with no department separately" | Build it. The sample must contain both a normal department and a row with none. |
+| "Have a look at this skill" | Do a read-only review; unless rewriting was asked for, keep experiments in a temporary copy. |
 
-复杂任务将假设、已确认约束和样例记入工作区需求卡。目标和产物已经明确时，直接进入设计。
+For a complex task, record the assumptions, the confirmed constraints and the samples on a requirements card in the workspace. When the objective and the deliverable are already clear, go straight to design.

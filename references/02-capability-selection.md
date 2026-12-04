@@ -1,13 +1,13 @@
-# 能力与授权
+# Capability and authorisation
 
-从当前宿主可见的技能、脚本、连接器里选择能完成工作的最小组合。已有工具优先考虑适配度、执行可靠性、耗时、数据流向和维护成本。任务简单时用一句话说明选择；多个候选影响交付时才列比较表。
+Choose the smallest combination of skills, scripts and connectors visible on the current host that will finish the job. Where tools already exist, weigh fit, reliability, time, data flow and maintenance cost. For a simple task, one sentence explains the choice; only list a comparison table when several candidates would change the delivery.
 
-| 状况 | 如何做 |
+| Situation | What to do |
 | --- | --- |
-| 已获准在指定目录创建或修复文件 | 在指定目录工作并验证，保留另一个用户或项目的文件。 |
-| 新增对外发送、发布、付费、敏感数据访问或大范围覆盖 | 明确接收方、数据和影响，取得对应授权。 |
-| 用户跳过一个工具 | 记录“本次不用”，选替代方案；工具授权与跳过询问分别记录。 |
-| 用户希望以后沿用相同授权 | 只在宿主支持、范围明确且可撤销时记录。把许可留在用户侧设置，不随技能分发。 |
-| 子步骤失败 | 保存错误和已完成产物，继续独立部分；避免对外动作重复提交。 |
+| Already allowed to create or fix files in a named directory | Work inside it and verify; leave other users' or projects' files alone. |
+| A new outbound send, publication, payment, access to sensitive data, or a broad overwrite | Name the recipient, the data and the effect, and obtain the matching authorisation. |
+| The user skips a tool | Record "not used in this round", pick the alternative, and keep the tool authorisation and the skip separate. |
+| The user wants the same authorisation next time | Record it only where the host supports it, the scope is explicit and it can be revoked. Keep the permission in the user's settings, never in the skill you distribute. |
+| A sub-step fails | Keep the error and the finished artefacts, carry on with the independent parts, and do not resubmit an outbound action. |
 
-L0 表示只读，L1 表示逐次决定，L2 表示本次会话限定范围的许可，L3 表示宿主管理的持久许可。既有许可只覆盖同一数据、用途和目标，新的外部操作在执行前单独核对。
+L0 is read-only, L1 is decided case by case, L2 is a permission scoped to this session, and L3 is a persistent permission the host manages. An existing permission covers only the same data, purpose and target; a new outbound action is checked separately before it runs.

@@ -29,45 +29,45 @@ def lint(skill_dir: str) -> dict:
     if 80 <= len(desc) <= 1024:
         score += 20
     else:
-        issues.append(f"长度 {len(desc)} 字符，建议 80–1024")
-        suggestions.append("补足“做什么 + 何时用”，或删掉空话。")
+        issues.append(f"length is {len(desc)} characters; 80–1024 is recommended")
+        suggestions.append("Add what it does and when to use it, or cut the filler.")
 
     has_what = bool(ACTION.search(desc))
     has_when = bool(WHEN.search(desc))
     if has_what and has_when:
         score += 20
     else:
-        issues.append("缺少“做什么”或“何时用”")
-        suggestions.append("用公式：做什么（动词+对象+产物）+ 何时用（用户原话/文件类型）+ 不用于什么。")
+        issues.append("missing either what it does or when to use it")
+        suggestions.append("Use the formula: what it does (verb + object + output) + when to use it (the user's words, file types) + what it is not for.")
 
     if EXCLUDES.search(desc):
         score += 20
     else:
-        issues.append("缺少排除边界")
-        suggestions.append("补一句“不用于……”，避免和相邻技能抢触发。")
+        issues.append("missing an exclusion boundary")
+        suggestions.append("Add a line saying what it is not for, so it does not steal a neighbour's trigger.")
 
     terms = term_candidates(desc)
     if len(terms) >= 5:
         score += 20
     else:
-        issues.append(f"领域关键词偏少（识别到 {len(terms)} 个）")
-        suggestions.append("加入用户真实会说的 5–8 个词：场景、文件类型、动作、同义词。")
+        issues.append(f"few domain keywords (found {len(terms)})")
+        suggestions.append("Add the five to eight words users really say: situations, file types, actions, synonyms.")
 
     if not FIRST_PERSON.search(desc):
         score += 10
     else:
-        issues.append("出现第一人称")
-        suggestions.append("改成第三人称陈述，不用“我/我可以帮你”。")
+        issues.append("first person detected")
+        suggestions.append("Rewrite in the third person; avoid I or I can help you.")
 
     if not any(g in desc for g in GENERIC):
         score += 10
     else:
-        issues.append("含空泛词")
-        suggestions.append("删掉“强大/万能/一站式/各种任务”，换成具体任务。")
+        issues.append("contains filler words")
+        suggestions.append("Drop words such as powerful, all-in-one or any task, and name the actual task.")
 
     placeholders = bool(re.search(r"\bTODO\b|\{\{[^}]+\}\}", desc, re.I))
     if placeholders:
-        issues.append("含待填写的描述占位符")
+        issues.append("the description still contains a placeholder")
 
     return {
         "ok": score >= 80 and 1 <= len(desc) <= 1024 and has_what and has_when and not placeholders,
@@ -80,7 +80,7 @@ def lint(skill_dir: str) -> dict:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="检查 description 的触发质量")
+    parser = argparse.ArgumentParser(description="Check the trigger quality of a description")
     parser.add_argument("skill_dir")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
@@ -88,17 +88,17 @@ def main() -> int:
     if args.json:
         print(json.dumps(result, ensure_ascii=True, indent=2))
     else:
-        print(f"描述评分：{result['score']}/100")
-        print(f"长度：{result.get('length', 0)} 字符 ｜ 关键词：{', '.join(result.get('terms', [])[:8])}")
+        print(f"Description score: {result['score']}/100")
+        print(f"Length: {result.get('length', 0)} characters | Keywords: {', '.join(result.get('terms', [])[:8])}")
         if result["issues"]:
-            print("问题：")
+            print("Issues:")
             for issue in result["issues"]:
                 print(f"  - {issue}")
         if result["suggestions"]:
-            print("建议：")
+            print("Suggestions:")
             for suggestion in result["suggestions"]:
                 print(f"  - {suggestion}")
-        print("结论：" + ("通过" if result["ok"] else "需修改"))
+        print("Verdict: " + ("pass" if result["ok"] else "needs work"))
     return 0 if result["ok"] else 1
 
 

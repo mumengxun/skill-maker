@@ -1,15 +1,15 @@
-# 版本与交付
+# Versions and delivery
 
-升级前记录入口、调用方式、版本和原有样例。兼容性变化在交付说明里解释；标明哪些资料属于历史版本。将本次修复过的输入加入回归测试。
+Before an upgrade, record the entry point, how it is invoked, the version and the original samples. Explain any compatibility change in the delivery note, and mark which material belongs to the earlier version. Add every input that this round fixed to the regression set.
 
-目标路径以用户指定的位置或对应客户端的导入入口为准。分发目录名须匹配 `name`。豆包目标含展示面板；通用目标保留标准入口。只有安装请求覆盖账号同步且用户接受资料发送时才操作远端。交付压缩包后重新解压，在新目录执行实际检查，防止包内遗漏文件或依赖。
+The target path is whatever the user named, or the import point of the client concerned. The distributed directory name must match `name`. The Doubao target includes a display panel; a portable target keeps the standard entry. Only touch anything remote when the installation request covers account sync and the user accepts sending the material. After delivering a ZIP, unpack it again and run the real checks in the new directory, so that no missing file or dependency travels unnoticed.
 
-回滚保留旧版本的独立副本。新版本移到目标路径前确认校验通过；移动失败时恢复原名。升级时若范围、数据接收方或权限发生变化，在执行新增动作前确认。
+Keep rollback as an independent copy of the old version. Confirm validation passes before moving the new version into place; if the move fails, restore the original name. If an upgrade changes scope, data recipient or permissions, confirm before performing the new action.
 
-交付摘要包括版本和入口、一个可直接试用的问法、可复查的运行结果，以及尚未完成的宿主实测。
+A delivery summary gives the version and entry point, one prompt that can be tried immediately, the run results that can be re-checked, and any host observation still outstanding.
 
-## 导出格式
+## Export formats
 
-把发布档案放在包外，或仓库顶层的 `releases/`、`release/`、`dist/`。安装包会跳过这些目录、Git 管理文件，以及仓库根目录中已导出的同名技能 ZIP。作为业务输入或模板的压缩包可放在 `assets/`。
+Keep release archives outside the package, or in `releases/`, `release/` or `dist/` at the repository root. The packager skips those directories, Git-managed files, and any same-named skill ZIP already exported at the repository root. A ZIP that is a business input or template may live in `assets/`.
 
-`python scripts/package_skill.py SKILL NEW.zip --profile standard` 导出公开格式，适合跨平台校验。豆包个人技能使用 `--profile doubao` 导出单独的客户端包。该包镜像顶层 `display_name`，并用 `metadata.format` 标记。可在此指定英文或中文展示名，例如 Skill Maker。导出时给出一个新的 ZIP 路径，再按交付目标核对实际显示和调用。
+`python scripts/package_skill.py SKILL NEW.zip --profile standard` exports the public format, suitable for cross-platform validation. A Doubao personal skill uses `--profile doubao` to produce a separate client package, which mirrors the top-level `display_name` and marks itself in `metadata.format`. The display name may be English or Chinese, for example Skill Maker. Give the export a new ZIP path, then check the actual display and invocation against the delivery target.

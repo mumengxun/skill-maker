@@ -10,32 +10,32 @@ metadata:
 
 # {{display_name}}
 
-## 快速开始
+## Quick start
 
-1. 获取{{要处理的输入和必要约束}}。
-2. 按工作流完成{{核心动作}}。
-3. 交付{{可检查的输出}}。
+1. Obtain {{the input to work on and the constraints that matter}}.
+2. Complete {{the core action}} by following the procedure.
+3. Deliver {{the output that can be checked}}.
 
-## 工作流
+## Procedure
 
-1. {{说明何时可以直接执行，哪些信息的缺失会改变结果。}}
-2. {{写出最容易出错的业务判断和决策依据。}}
-3. {{对照原始输入核对关键事实，保存并检查输出。}}
+1. {{Say when to begin straight away, and which missing information would change the result.}}
+2. {{Write down the business judgement that most often goes wrong, and the basis for it.}}
+3. {{Check the key facts against the original input, save the output, then inspect it.}}
 
-## 输出契约
+## Output contract
 
-{{说明交付对象、文件格式或栏目，以及能够独立复核的成功条件。}}
+{{State the recipient, the file format or the columns, and the success condition someone else can verify on their own.}}
 
-## 示例
+## Example
 
-{{给出一个具体输入、对应输出以及一个不会触发的相邻请求。}}
+{{Give one concrete input, its output, and a neighbouring request that must not trigger this skill.}}
 
-## 失败处理
+## Failure handling
 
-{{写明具体错误信号与可行的恢复方式。}}
+{{Name the specific error signal and a workable recovery.}}
 
-## 验证清单
+## Verification checklist
 
-- [ ] {{检查业务结果是否正确}}
-- [ ] {{解释关键事实的来源}}
-- [ ] {{验证最常见的失败分支}}
+- [ ] {{the business result is correct}}
+- [ ] {{every key fact can be traced to its source}}
+- [ ] {{the most common failure branch has been exercised}}

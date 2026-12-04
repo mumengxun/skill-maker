@@ -1,116 +1,116 @@
-# 描述工程：让技能在该出现的时候出现
+# Description engineering: make the skill appear when it should
 
-> `description` 是自动选择技能时可用的主要信号。正文写得再好，描述不命中，等于不存在。
+> `description` is the main signal available when a host selects a skill automatically. A brilliant body that never fires does not exist.
 
-## 目录
+## Contents
 
-- [1. 公式](#1-公式)
-- [2. 长度与格式](#2-长度与格式)
-- [3. 关键词挖掘](#3-关键词挖掘)
-- [4. 边界与反碰撞](#4-边界与反碰撞)
-- [5. 好描述 vs 坏描述](#5-好描述-vs-坏描述)
-- [6. 触发测试集](#6-触发测试集)
-- [7. 多语言与口语](#7-多语言与口语)
-- [8. 修改描述后的回归](#8-修改描述后的回归)
-- [9. 反模式](#9-反模式)
+- [1. The formula](#1-the-formula)
+- [2. Length and format](#2-length-and-format)
+- [3. Finding the words](#3-finding-the-words)
+- [4. Boundaries and collisions](#4-boundaries-and-collisions)
+- [5. Good and bad descriptions](#5-good-and-bad-descriptions)
+- [6. The trigger test set](#6-the-trigger-test-set)
+- [7. Language and idiom](#7-language-and-idiom)
+- [8. Regression after editing](#8-regression-after-editing)
+- [9. Anti-patterns](#9-anti-patterns)
 
-## 1. 公式
-
-```
-[做什么：动词 + 对象 + 产物] + [何时用：真实场景/用户原话/文件类型] + [边界：不用于什么]
-```
-
-示例：
+## 1. The formula
 
 ```
-把会议录音或速记整理成可直接发送的纪要，输出结论、待办、负责人和时间点。
-当用户说“整理会议纪要”“把录音变成纪要”“会后总结”，或上传录音、速记稿时使用。
-不用于纯转录、逐字稿校对或会议安排。
+[what it does: verb + object + output] + [when to use it: real situation, the user's own words, file type] + [boundary: what it is not for]
 ```
 
-## 2. 长度与格式
+Example:
 
-- 公开格式要求 1–1024 字符。本工具将 80 字符作为描述详细程度的一个静态评分信号；简短描述也可以合规，效果用实际触发用例判断。
-- 不用尖括号 `< >`；不用「我」「我可以帮你」。
-- 第三人称、陈述句；少用形容词，多用名词和动词。
-- 不写工作流步骤（避免模型只读摘要就跳过正文）。
+```
+Turn a meeting recording or shorthand note into minutes that can be sent as they are, with decisions, actions, owners and dates.
+Use when the user says "write up the minutes", "turn this recording into minutes" or "summarise the meeting", or attaches a recording or shorthand note.
+Not for plain transcription, proofreading a transcript, or scheduling a meeting.
+```
 
-## 3. 关键词挖掘
+## 2. Length and format
 
-从四个来源找词：
+- The public format requires 1–1024 characters. The bundled tool treats 80 characters as one static signal of descriptive detail; a short description can still be valid, and its real effect is judged by the trigger cases.
+- No angle brackets; no "I" or "I can help you".
+- Third person, declarative. Few adjectives, more nouns and verbs.
+- Do not write the workflow steps, or the model may act on the summary and skip the body.
 
-1. **用户原话**：访谈里用户怎么描述这件事，原样收进描述。
-2. **同义词**：纪要/会议记录/会后总结/meeting notes。
-3. **文件类型**：录音、m4a、docx、csv、截图。
-4. **场景词**：周会、复盘会、客户拜访、面试。
+## 3. Finding the words
 
-至少覆盖 5 个真实触发词；不要堆无关热词。
+Four sources:
 
-## 4. 边界与反碰撞
+1. **The user's own words** — how they described the job in the interview; take it verbatim.
+2. **Synonyms** — minutes, meeting notes, post-meeting summary, meeting record.
+3. **File types** — recording, m4a, docx, csv, screenshot.
+4. **Situational words** — weekly meeting, retrospective, client visit, interview.
 
-- 明确写「不用于……」：一次性任务、相邻技能领域、纯咨询。
-- 与现有技能比对：如果两个技能的描述有 60% 以上重叠，必须收窄其中一个。
-- 反碰撞三步：
-  1. 列出同领域已有技能的 description；
-  2. 找出重叠关键词；
-  3. 用「对象 + 场景 + 产物」三者组合做区分。
-- 例：已有「通用写作」，新技能应写「只处理小红书商品笔记，输出标题/正文/标签，不写公众号长文」。
+Cover at least five real trigger phrases; do not pile in unrelated popular terms.
 
-## 5. 好描述 vs 坏描述
+## 4. Boundaries and collisions
 
-| 坏 | 为什么坏 | 改法 |
+- State the exclusion plainly: one-off tasks, the territory of a neighbouring skill, pure consultation.
+- Compare against existing skills: if two descriptions overlap by more than 60 per cent, one of them must narrow.
+- Three steps against collision:
+  1. list the descriptions of the skills already in that field;
+  2. find the overlapping words;
+  3. separate them by combining object, situation and output.
+- Example: if a general writing skill already exists, the new one should read "only social-commerce product notes, producing title, body and tags; not long-form articles".
+
+## 5. Good and bad descriptions
+
+| Bad | Why | Fix |
 | --- | --- | --- |
-| 帮助用户处理文档 | 太宽，什么都像，什么都不像 | 写清文档类型、动作、产物 |
-| 一个强大的 AI 助手 | 没有任务信息 | 写具体任务族 |
-| 可以总结、翻译、改写、润色、排版…… | 能力堆砌，触发混乱 | 拆成多个技能 |
-| 用于提升工作效率 | 无关键词 | 用用户会说的场景词 |
+| Helps the user with documents | So wide it fits everything and nothing | Name the document type, the action and the output |
+| A powerful AI assistant | No task information | Name the task family |
+| Can summarise, translate, rewrite, polish, lay out … | A pile of capabilities, chaotic triggering | Split into several skills |
+| For improving work efficiency | No keywords | Use the situational words the user would say |
 
-## 6. 触发测试集
+## 6. The trigger test set
 
-为每个技能准备：
+Prepare for every skill:
 
-- **应触发 5 条**：不同说法、不同长度、含错别字/口语。
-- **不应触发 3 条**：相邻任务、一次性小事、纯闲聊。
+- **five that should fire** — different phrasings, different lengths, including typos and casual speech;
+- **three that should not** — neighbouring tasks, one-off chores, idle chat.
 
-判定：
+Judgement:
 
-- 召回 = 正确触发数 / 5，目标 ≥80%。
-- 误触发 ≤1 条。
-- 不达标先改描述，不要改正文来「补救」。
+- recall = correct triggers / 5, target ≥ 80 per cent;
+- false triggers ≤ 1;
+- if either misses, fix the description — never patch the body to compensate.
 
-示例（会议纪要技能）：
+Example, for a minutes skill:
 
 ```
-应触发：
-1. 帮我把这个录音整理成会议纪要
-2. 周会开完了，速记稿在这，出个会后总结
-3. 把这段讨论变成能发群里的结论和待办
-4. 客户拜访记录太乱，帮我理成纪要和跟进项
-5. 这是面试录音，整理成评估纪要
+Should fire:
+1. Turn this recording into minutes for me
+2. The weekly meeting is done, the shorthand is here, give me the summary
+3. Turn this discussion into decisions and actions I can post in the channel
+4. The client visit notes are a mess, tidy them into minutes and follow-ups
+5. This is an interview recording, write it up as an assessment
 
-不应触发：
-1. 帮我把这段话翻译成英文
-2. 帮我约个会议室
-3. 帮我写一份年度总结（没有会议输入）
+Should not fire:
+1. Translate this paragraph into English
+2. Book me a meeting room
+3. Write my annual review (no meeting input)
 ```
 
-## 7. 多语言与口语
+## 7. Language and idiom
 
-- 中文为主时，描述用中文；可保留英文关键词（meeting notes、CSV）提高召回。
-- 收进口语变体：「搞成」「整成」「弄成」。
-- 不要为了覆盖所有说法把描述写成同义词词典；选最高频的 5–8 个。
+- Write the description in the language most of your users speak; keep English keywords such as "meeting notes" or "CSV" where they raise recall.
+- Include colloquial variants — "sort out", "knock together", "turn into".
+- Do not turn the description into a thesaurus; pick the five to eight most frequent phrasings.
 
-## 8. 修改描述后的回归
+## 8. Regression after editing
 
-1. 重跑 5+3 触发用例。
-2. 检查是否抢了相邻技能的触发。
-3. 检查长度与禁用字符。
-4. 记录改动前后差异与原因。
+1. Re-run the five plus three cases.
+2. Check whether the skill now steals a neighbour's trigger.
+3. Check length and forbidden characters.
+4. Record the before-and-after difference and the reason.
 
-## 9. 反模式
+## 9. Anti-patterns
 
-- 把「何时用」写在正文里，描述里只写「做什么」。
-- 描述里写「支持 100 种功能」。
-- 用「智能」「强大」「一站式」等空词。
-- 复制别的技能的描述改两个词。
-- 触发不准就狂加关键词，导致误触发更多。
+- Putting "when to use" in the body and only "what it does" in the description.
+- Writing "supports 100 features".
+- Filling it with "smart", "powerful", "all-in-one".
+- Copying another skill's description and changing two words.
+- Adding keywords endlessly when triggering is poor, which only increases false triggers.

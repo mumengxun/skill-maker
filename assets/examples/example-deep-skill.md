@@ -1,99 +1,99 @@
-# 示例：一个 Deep 技能（合同风险审查）
+# Example: a Deep skill (contract risk review)
 
-> 用途：展示多阶段、高风险技能的目录与写法。重点看「分级、免责、人工复核、规则库」如何落地。
+> Purpose: a multi-stage, high-risk skill, showing where grading, disclaimers, human review and a rule library actually go.
 
-## 目录
+## Layout
 
 ```
 contract-risk-review/
 ├── SKILL.md
 ├── references/
-│   ├── 01-review-dimensions.md   # 审查维度与条款清单
-│   ├── 02-risk-grading.md        # 高/中/低风险判定
-│   └── 03-disclaimer.md          # 免责与升级路径
+│   ├── 01-review-dimensions.md   # dimensions and clause list
+│   ├── 02-risk-grading.md        # high / medium / low tests
+│   └── 03-disclaimer.md          # disclaimer and escalation path
 ├── assets/
 │   └── report-template.md
 ├── scripts/
-│   └── split_clauses.py        # 将用户提供的合同切分为带原文位置的条款
+│   └── split_clauses.py        # split the contract into clauses with source positions
 ├── tests/
 │   └── acceptance.yaml
 └── agents/
     └── doubao.yaml
 ```
 
-## SKILL.md 关键片段
+## Key passage from SKILL.md
 
 ```markdown
 ---
 name: contract-risk-review
-description: 对采购、服务、保密、劳动类合同做条款级风险审查，输出风险分级、依据、修改建议和人工复核清单。当用户上传合同、说“帮我看看这份合同有什么坑”“审一下乙方条款”“有没有不利条款”时使用。不用于出具法律意见、代理诉讼、判断合同效力或替代律师。
+description: Review procurement, services, confidentiality and employment contracts clause by clause, returning risk grades, the basis for each, suggested edits and a list that needs human confirmation. Use when the user uploads a contract or asks "what are the traps in this contract", "review the supplier's clauses", or "is there anything unfavourable here". Not for legal advice, litigation, deciding whether a contract is enforceable, or standing in for a solicitor.
 license: MIT
 metadata:
-  display_name: "合同风险审查"
+  display_name: "Contract risk review"
   target: "doubao"
   version: "1.0.0"
   mode: "deep"
 ---
 
-# 合同风险审查
+# Contract risk review
 
-## 快速开始
+## Quick start
 
-1. 上传合同（PDF / DOCX / 文本），说明己方立场（甲方/乙方）。
-2. 先跑条款识别，再按三维打分：概率、损失、可补救性。
-3. 输出风险表 + 修改建议 + 必须人工确认的清单。
+1. Upload the contract (PDF, DOCX or text) and state which side you are on.
+2. Identify the clauses first, then score on three axes: likelihood, loss, remediability.
+3. Return a risk table, suggested edits and the list that must be confirmed by a person.
 
-## 工作流
+## Procedure
 
-### 步骤 1：识别与分段
-- 输入：合同全文
-- 做什么：按条款编号切分，标注缺失条款（管辖、违约、保密、知识产权）
-- 产出：条款清单
-- 检查：是否漏掉附件、补充协议
+### Step 1: identify and segment
+- Input: the full contract
+- Do: split by clause number and flag missing clauses (governing law, breach, confidentiality, intellectual property)
+- Produce: a clause list
+- Check: were annexes and side letters missed?
 
-### 步骤 2：逐条审查
-- 输入：条款清单 + 己方立场
-- 做什么：对照 references/01 的 12 个维度
-- 产出：风险条目（位置 / 原文摘要 / 问题 / 依据 / 建议）
-- 检查：每条是否有原文位置
+### Step 2: review clause by clause
+- Input: the clause list plus your side
+- Do: work through the twelve dimensions in references/01
+- Produce: risk entries (position / quoted excerpt / problem / basis / recommendation)
+- Check: does every entry cite a position in the source?
 
-### 步骤 3：分级
-- 输入：风险条目
-- 做什么：按概率 × 损失 × 可补救性分高/中/低
-- 产出：风险矩阵
-- 检查：高风险是否都有「不修改会怎样」
+### Step 3: grade
+- Input: the risk entries
+- Do: grade high, medium or low on likelihood × loss × remediability
+- Produce: a risk matrix
+- Check: does every high risk include "what happens if this is not changed"?
 
-### 步骤 4：出报告
-- 输入：风险矩阵
-- 做什么：套用 assets/report-template.md
-- 产出：审查报告
-- 检查：是否含免责声明与人工复核清单
+### Step 4: report
+- Input: the risk matrix
+- Do: apply assets/report-template.md
+- Produce: the review report
+- Check: does it carry the disclaimer and the human-review list?
 
-## 输出契约
+## Output contract
 
-- 一页结论：高风险 N 条、中风险 N 条、建议是否签署
-- 风险表：位置 / 原文摘要 / 风险等级 / 理由 / 修改建议
-- 缺失条款清单
-- 免责声明：非法律意见，重大交易请律师复核
+- One-page conclusion: N high risks, N medium risks, a recommendation on whether to sign
+- Risk table: position / excerpt / grade / reason / suggested edit
+- List of missing clauses
+- Disclaimer: not legal advice; significant transactions need a solicitor
 
-## 失败处理
+## Failure handling
 
-- 扫描件无法识别：提示 OCR，不猜测条款
-- 条款编号缺失：按页码 + 段落定位
-- 用户要求「直接说能不能签」：拒绝给绝对结论，改为风险清单 + 建议
+- A scan that cannot be read: ask for OCR rather than guessing clause text
+- No clause numbers: locate by page and paragraph
+- "Just tell me whether I can sign it": refuse an absolute conclusion, return the risk list and a recommendation instead
 
-## 验证清单
+## Verification checklist
 
-- [ ] 每条风险有原文位置
-- [ ] 高风险有后果说明
-- [ ] 没有编造条款
-- [ ] 含免责声明
-- [ ] 含人工复核清单
+- [ ] Every risk cites a position in the source
+- [ ] Every high risk states the consequence
+- [ ] No clause has been invented
+- [ ] The disclaimer is present
+- [ ] The human-review list is present
 ```
 
-## 为什么它是 Deep
+## Why this one is Deep
 
-- 四个阶段，每阶段有门禁。
-- 三个参考文件分别承载维度、分级、免责，正文不重复。
-- 明确的「不做法律意见」边界，避免高风险误导。
-- 输出契约要求原文位置，防止编造。
+- Four stages, each with a gate.
+- Three reference documents carry the dimensions, the grading and the disclaimer; the entry file repeats none of them.
+- The boundary — no legal opinion — is explicit, which is what keeps a high-risk skill honest.
+- The output contract demands source positions, which is what stops invented clauses.

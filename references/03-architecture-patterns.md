@@ -1,57 +1,71 @@
-# 架构模式库：五种技能骨架
+# Architecture patterns: five skill skeletons
 
-> 用于 S2 选型、S4 落目录。先选模式，再写内容；模式选错，后面全是返工。
+> Use during selection (S2) and when laying out the directory (S4). Pick the pattern before writing anything; the wrong pattern makes every later step rework.
 
-## 1. 选择树
+## Contents
+
+- [1. Selection tree](#1-selection-tree)
+- [2. Workflow](#2-workflow)
+- [3. Knowledge](#3-knowledge)
+- [4. Tool](#4-tool)
+- [5. Review](#5-review)
+- [6. Orchestration](#6-orchestration)
+- [7. Pattern and tier](#7-pattern-and-tier)
+- [8. Naming conventions](#8-naming-conventions)
+- [9. Combining and splitting](#9-combining-and-splitting)
+- [10. Anti-patterns](#10-anti-patterns)
+
+
+## 1. Selection tree
 
 ```
-需求主要是「按固定步骤产出」？
-├─ 是 → 步骤是否脆弱、必须一致？
-│        ├─ 是 → 工具型（脚本为主）或流程型（脚本+门禁）
-│        └─ 否 → 流程型
-└─ 否 → 需求主要是「判断/审核」？
-         ├─ 是 → 审核型（清单+分级+复核）
-         └─ 否 → 需求主要是「知识/风格/经验」？
-                  ├─ 是 → 知识型（参考文档+示例）
-                  └─ 否 → 需要串多个能力 → 编排型
+Is the request mainly "produce something in fixed steps"?
+├─ yes → Are the steps fragile, must they be identical every time?
+│         ├─ yes → Tool (scripts first) or Workflow (scripts + gates)
+│         └─ no  → Workflow
+└─ no  → Is it mainly judgement or review?
+          ├─ yes → Review (checklist + grading + second pass)
+          └─ no  → Is it mainly knowledge, style or experience?
+                   ├─ yes → Knowledge (reference documents + examples)
+                   └─ no  → several capabilities in sequence → Orchestration
 ```
 
-## 2. 流程型（Workflow）
+## 2. Workflow
 
-**适用**：会议纪要、周报、发布检查、入职办理、内容生产流水线。
+**Suits**: meeting minutes, weekly reports, release checks, onboarding, content pipelines.
 
-**结构**
+**Layout**
 
 ```
 skill/
-├── SKILL.md          # 阶段图 + 每步输入/产出/门禁
+├── SKILL.md          # stage map + input/output/gate for each step
 ├── references/
-│   ├── checklist.md  # 每步检查项
-│   └── examples.md   # 正例/反例
+│   ├── checklist.md  # what to check at each step
+│   └── examples.md   # good and bad examples
 └── assets/
     └── output-template.md
 ```
 
-**SKILL.md 骨架**
+**SKILL.md skeleton**
 
-1. 触发与边界
-2. 输入要求
-3. 流程（编号步骤，每步写「做什么 → 产出 → 检查」）
-4. 失败分支
-5. 输出契约
-6. 验收清单
+1. Trigger and boundary
+2. Input requirements
+3. Procedure (numbered, each step written as "do → produce → check")
+4. Failure branches
+5. Output contract
+6. Acceptance checklist
 
-**关键**：每步必须有可验证的产出；不要写「然后润色一下」这种无法验收的步骤。
+**Key point**: every step must produce something verifiable. "Then polish it" is not a step.
 
-## 3. 知识型（Knowledge）
+## 3. Knowledge
 
-**适用**：品牌语气、行业术语、内部政策、写作风格、领域方法论。
+**Suits**: brand voice, industry terminology, internal policy, house style, domain method.
 
-**结构**
+**Layout**
 
 ```
 skill/
-├── SKILL.md          # 索引 + 核心原则 + 何时读哪份参考
+├── SKILL.md          # index + core principles + which reference to read when
 ├── references/
 │   ├── style-guide.md
 │   ├── glossary.md
@@ -60,90 +74,90 @@ skill/
     └── style-samples/
 ```
 
-**关键**：正文只放「每次都要遵守的原则」，细节全部下沉；参考文件按主题拆分，不要一份 2000 行大文档。
+**Key point**: the entry file holds only the principles that apply every time; detail lives below. Split references by topic — one 2,000-line document is a failure.
 
-## 4. 工具型（Tool）
+## 4. Tool
 
-**适用**：格式转换、批量重命名、数据校验、文件整理、图表生成。
+**Suits**: format conversion, batch renaming, data validation, file tidying, chart generation.
 
-**结构**
+**Layout**
 
 ```
 skill/
-├── SKILL.md          # 命令说明 + 参数 + 示例 + 错误处理
+├── SKILL.md          # commands + parameters + examples + error handling
 ├── scripts/
-│   ├── main.py       # 必须 --help / --dry-run
+│   ├── main.py       # must offer --help and --dry-run
 │   └── lib.py
 └── references/
     └── formats.md
 ```
 
-**关键**：脚本是主角，正文是说明书；不要让模型每次现写代码。
+**Key point**: the script is the product, the entry file is the manual. Do not make the model rewrite the code each time.
 
-## 5. 审核型（Review）
+## 5. Review
 
-**适用**：合同审查、合规检查、代码评审、内容风险分级。
+**Suits**: contract checks, compliance, code review, content risk grading.
 
-**结构**
+**Layout**
 
 ```
 skill/
-├── SKILL.md          # 审查维度 + 分级标准 + 输出格式
+├── SKILL.md          # dimensions + grading + output format
 ├── references/
-│   ├── rules.md      # 规则库（可带条款号）
-│   └── cases.md      # 历史判例
+│   ├── rules.md      # rule library, with clause numbers where they exist
+│   └── cases.md      # past decisions
 └── assets/
     └── report-template.md
 ```
 
-**关键**：必须区分「事实 / 判断 / 建议」；高风险结论必须提示人工复核；不能给绝对法律意见。
+**Key point**: separate fact, judgement and recommendation; every high-risk conclusion must prompt a human second pass; never issue an absolute legal opinion.
 
-## 6. 编排型（Orchestration）
+## 6. Orchestration
 
-**适用**：跨多个工具/技能的端到端任务，如「调研 → 分析 → 出报告 → 发邮件」。
+**Suits**: end-to-end work across several tools or skills, such as research → analysis → report → email.
 
-**结构**
+**Layout**
 
 ```
 skill/
-├── SKILL.md          # 状态机 + 数据交接 + 失败恢复
+├── SKILL.md          # state machine + data handover + failure recovery
 ├── references/
-│   ├── contracts.md  # 每个环节的输入输出契约
-│   └── fallbacks.md  # 降级路径
+│   ├── contracts.md  # input/output contract per stage
+│   └── fallbacks.md  # degraded paths
 └── scripts/
     └── validate_handoff.py
 ```
 
-**关键**：环节之间用结构化数据交接；每步可独立重试；任何一步失败不能污染后续。
+**Key point**: stages exchange structured data, each can be retried on its own, and no stage may contaminate the next when it fails.
 
-## 7. 模式与生产档位
+## 7. Pattern and tier
 
-| 模式 | 推荐档位 | 最小文件 |
+| Pattern | Usual tier | Minimum files |
 | --- | --- | --- |
-| 知识型 | Lite / Standard | SKILL.md + 1–3 references |
-| 流程型 | Standard | SKILL.md + checklist + template |
-| 工具型 | Standard / Deep | SKILL.md + scripts + formats |
-| 审核型 | Deep | SKILL.md + rules + cases + report template |
-| 编排型 | Deep | SKILL.md + contracts + fallbacks + validator |
+| Knowledge | Lite / Standard | SKILL.md + 1–3 references |
+| Workflow | Standard | SKILL.md + checklist + template |
+| Tool | Standard / Deep | SKILL.md + scripts + formats |
+| Review | Deep | SKILL.md + rules + cases + report template |
+| Orchestration | Deep | SKILL.md + contracts + fallbacks + validator |
 
-## 8. 目录命名约定
+## 8. Naming conventions
 
-- 技能目录：`kebab-case`，与 `name` 完全一致。
-- 参考文件：`01-主题.md`、`02-主题.md`，前缀只用于排序，不改变语义。
-- 脚本：动词开头，`validate_x.py`、`build_x.py`、`export_x.py`。
-- 模板：`x-template.md`；示例：`example-x.md`。
-- 不建 `misc/`、`temp/`、`old/`；版本用 VERSION 与变更记录管理。
+- Skill directory: `kebab-case`, identical to `name`.
+- Reference documents: `01-topic.md`, `02-topic.md`; the prefix orders them and carries no meaning.
+- Scripts: start with a verb — `validate_x.py`, `build_x.py`, `export_x.py`.
+- Templates: `x-template.md`; examples: `example-x.md`.
+- No `misc/`, `temp/` or `old/`; versions live in VERSION and the change log.
 
-## 9. 组合与拆分
+## 9. Combining and splitting
 
-- 一个技能只覆盖一个「任务族」。出现两个不相关的高频任务，拆。
-- 拆分信号：正文出现两个互斥的「如果用户要 A…如果用户要 B…」大分支；references 超过 8 个；description 需要写很长才能覆盖。
-- 组合信号：多个技能总是一起被调用；可以做一个「编排型」上层技能，但下层技能仍保持独立。
+- One skill covers one family of tasks. Two unrelated frequent tasks mean two skills.
+- Signals to split: the entry file contains two mutually exclusive "if the user wants A … if the user wants B …" branches; more than eight references; a description that has to be very long to cover everything.
+- Signals to combine: several skills are always invoked together. Build an orchestration layer above them, but keep the lower skills independent.
 
-## 10. 反模式
+## 10. Anti-patterns
 
-- 所有需求都套「流程型」，把知识型写成步骤。
-- 工具型技能没有脚本，只有一段「请运行以下代码」。
-- 审核型技能不给分级标准，只说「仔细检查」。
-- 编排型技能没有数据契约，靠自然语言「把结果传下去」。
-- 为了显得高级，硬上多智能体。
+- Forcing every request into Workflow and writing knowledge as steps.
+- A Tool skill with no script, only "please run the following code".
+- A Review skill with no grading standard, only "check carefully".
+- An Orchestration skill with no data contract, passing results on in prose.
+- Reaching for multi-agent architecture to look sophisticated.

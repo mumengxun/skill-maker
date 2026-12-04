@@ -66,8 +66,8 @@ def measure(product, sandbox):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="在新目录执行公开命令的回归检查")
-    parser.add_argument("new_run", type=Path, help="全新且位于技能目录外的证据目录")
+    parser = argparse.ArgumentParser(description="Regression check that runs the public commands in a new directory")
+    parser.add_argument("new_run", type=Path, help="a fresh evidence directory outside the skill directory")
     args = parser.parse_args()
     product = Path(__file__).resolve().parents[1]
     run = args.new_run.resolve()

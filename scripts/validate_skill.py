@@ -37,45 +37,45 @@ def validate(skill_dir: str | Path, target: str = "auto", *, legacy: bool = Fals
     try:
         cfg = config if config is not None else load_config()
         if not root.is_dir() or is_link(root):
-            add("目录", False, "目录不存在或为链接")
+            add("Directory", False, "the directory does not exist or is a link")
             return result
         files, links = package_files(root)
-        add("文件边界", not links, ", ".join(str(p.relative_to(root)) for p in links[:4]))
+        add("File boundary", not links, ", ".join(str(p.relative_to(root)) for p in links[:4]))
         if links:
             return result
         info = load_skill(root)
-        add("SKILL.md 存在", info["md_path"].is_file(), "缺少 SKILL.md")
-        add("frontmatter 可解析", not info["error"], info["error"])
+        add("SKILL.md present", info["md_path"].is_file(), "SKILL.md is missing")
+        add("frontmatter parses", not info["error"], info["error"])
         if info["error"]:
             return result
         fm, body = info["fm"], info["body"]
         meta = fm.get("metadata", {})
         meta_ok = isinstance(meta, dict) and all(isinstance(k, str) and isinstance(v, str) for k, v in meta.items())
-        add("metadata 类型", meta_ok, "metadata 必须是字符串到字符串的映射")
+        add("metadata type", meta_ok, "metadata must map strings to strings")
         if not meta_ok:
             return result
         name, desc = fm.get("name"), fm.get("description")
         name_ok = isinstance(name, str) and bool(name.strip())
-        add("name 存在", name_ok, "name 必须为非空字符串")
+        add("name present", name_ok, "name must be a non-empty string")
         name_ok = name_ok and len(name) <= 64 and name == name.lower() and all(
             chunk and chunk.isalnum() for chunk in name.split("-"))
         name_ok = name_ok and unicodedata.normalize("NFKC", name) == unicodedata.normalize("NFKC", root.name)
-        add("name 格式", name_ok, "name 必须是小写字母或数字组成的连字符名称，≤64 字符且与目录一致")
-        add("description 长度与字符", isinstance(desc, str) and bool(desc.strip()) and len(desc) <= 1024,
-            "description 必须为 1–1024 字符的非空文本")
+        add("name format", name_ok, "name must be lower-case letters or digits joined by hyphens, at most 64 characters, and must match the directory")
+        add("description length and characters", isinstance(desc, str) and bool(desc.strip()) and len(desc) <= 1024,
+            "description must be non-empty text of 1–1024 characters")
         if "compatibility" in fm:
             val = fm["compatibility"]
             add("compatibility", isinstance(val, str) and 1 <= len(val.strip()) <= 500,
-                "compatibility 必须为 1–500 字符的文本")
+                "compatibility must be text of 1–500 characters")
         for field in ("license", "allowed-tools"):
             if field in fm:
                 val = fm[field]
-                add(field, isinstance(val, str) and bool(val.strip()), f"{field} 必须为非空文本")
+                add(field, isinstance(val, str) and bool(val.strip()), f"{field} must be non-empty text")
         if isinstance(fm.get("allowed-tools"), str) and "," in fm["allowed-tools"]:
-            add("工具列表分隔符", False, "allowed-tools 使用空格分隔工具名",
+            add("Tool list separator", False, "allowed-tools separates tool names with spaces",
                 "warning" if legacy else "error")
         declared = meta.get("target", "")
-        add("声明的目标平台", not declared or declared in TARGETS[1:], "metadata.target 无效")
+        add("Declared target", not declared or declared in TARGETS[1:], "metadata.target is invalid")
         panels = {}
         for slug in ("doubao", "openai"):
             path = root / "agents" / f"{slug}.yaml"
@@ -84,50 +84,50 @@ def validate(skill_dir: str | Path, target: str = "auto", *, legacy: bool = Fals
                 iface = panel.get("interface", panel)
                 value = iface.get("display_name") if isinstance(iface, dict) else None
                 if value is not None or slug == "doubao":
-                    add(f"agents/{slug}.yaml 显示名", isinstance(value, str) and bool(value.strip()),
-                        "interface.display_name 必须为非空字符串")
+                    add(f"agents/{slug}.yaml display name", isinstance(value, str) and bool(value.strip()),
+                        "interface.display_name must be a non-empty string")
                 if isinstance(value, str) and value.strip():
                     panels[slug] = value.strip()
         if target == "auto":
             target = declared or ("doubao" if (root / "agents/doubao.yaml").is_file() else "portable")
-        add("目标平台", target in TARGETS[1:], "请选择有效目标平台")
+        add("Target", target in TARGETS[1:], "choose a valid target")
         extra = set(fm) - ALLOWED_KEYS
         native = meta.get("format") == "doubao-native"
         if native:
             title = fm.get("display_name")
             native_ok = (target == declared == "doubao" and isinstance(title, str) and bool(title)
                          and title == meta.get("display_name") == panels.get("doubao"))
-            add("豆包适配格式", native_ok, "豆包适配包须声明 doubao 目标，且顶层、metadata 与豆包面板的展示名相同")
+            add("Doubao profile format", native_ok, "a Doubao package must declare the doubao target, with the same display name at the top level, in metadata and in the Doubao panel")
             if native_ok:
                 extra.discard("display_name")
         elif legacy and "display_name" in extra:
             extra.remove("display_name")
-            add("旧版展示名", False, "请将 display_name 移入 metadata", "warning")
-        add("frontmatter 字段合法", not extra, f"未知字段：{', '.join(sorted(map(str, extra)))}")
+            add("Legacy display name", False, "move display_name into metadata", "warning")
+        add("frontmatter fields valid", not extra, f"unknown fields: {', '.join(sorted(map(str, extra)))}")
         display = meta.get("display_name", fm.get("display_name") if legacy else None)
         if display is not None:
-            add("display_name 格式", isinstance(display, str) and bool(display.strip()), "展示名必须是非空字符串")
+            add("display_name format", isinstance(display, str) and bool(display.strip()), "the display name must be a non-empty string")
         if not isinstance(display, str) or not display:
             display = panels.get("doubao", panels.get("openai", ""))
         if target == "doubao":
-            add("豆包展示面板", "doubao" in panels, "缺少 agents/doubao.yaml 的展示名")
-            add("display_name 可显示", display.isprintable() and any(ch.isalnum() for ch in display) and len(display) <= 16,
-                "豆包展示名应包含文字或数字，最多 16 个可显示字符")
+            add("Doubao panel", "doubao" in panels, "agents/doubao.yaml is missing its display name")
+            add("display_name printable", display.isprintable() and any(ch.isalnum() for ch in display) and len(display) <= 16,
+                "a Doubao display name needs letters or digits, at most 16 printable characters")
         h1 = re.search(r"^#\s+(.+)$", body, re.M)
-        add("显示名一致", all(v == display for v in panels.values()) and (
+        add("display name consistent", all(v == display for v in panels.values()) and (
             not display or (h1 is not None and h1.group(1).strip() == display)),
-            "面板、metadata 中声明的展示名与正文标题需一致")
-        add("正文存在", bool(body.strip()), "SKILL.md 缺少工作说明")
+            "the panel, metadata and body heading must agree on the display name")
+        add("Body present", bool(body.strip()), "SKILL.md has no working instructions")
         mode = meta.get("mode")
-        add("模式有效", mode is None or mode in MODES, "非法 metadata.mode")
+        add("Mode valid", mode is None or mode in MODES, "illegal metadata.mode")
         refs = [p for p in files if p.is_relative_to(root / "references") and p.suffix.lower() == ".md"]
         scripts = [p for p in files if p.is_relative_to(root / "scripts") and p.suffix.lower() in RUNNABLE]
         policy = cfg["modes"][mode] if mode in MODES else None
         lines = len(body.strip().splitlines())
-        add("正文行数", lines <= (policy["max_skill_lines"] if policy else 500), f"{lines} 行",
+        add("body lines", lines <= (policy["max_skill_lines"] if policy else 500), f"{lines} lines",
             "error" if policy else "warning")
-        add("参考文件数量", not policy or len(refs) >= policy["min_references"], f"{len(refs)} 个")
-        add("脚本数量", not policy or len(scripts) >= policy["min_scripts"], f"{len(scripts)} 个")
+        add("reference count", not policy or len(refs) >= policy["min_references"], f"{len(refs)}")
+        add("Script count", not policy or len(scripts) >= policy["min_scripts"], f"{len(scripts)}")
         if policy and policy["require_tests"]:
             plans = (root / "tests/acceptance.yaml", root / "evals/evals.json")
             has_cases = False
@@ -138,10 +138,10 @@ def validate(skill_dir: str | Path, target: str = "auto", *, legacy: bool = Fals
                     else:
                         data = json.loads(read_text(path))
                         entries = data.get("evals") if isinstance(data, dict) else None
-                    add(f"用例列表 {path.name}", isinstance(entries, list) and bool(entries),
-                        "用例须为非空列表")
+                    add(f"Case list {path.name}", isinstance(entries, list) and bool(entries),
+                        "cases must be a non-empty list")
                     has_cases = has_cases or bool(entries)
-            add("测试计划", has_cases, "缺少包含真实用例的 tests/acceptance.yaml 或 evals/evals.json")
+            add("Test plan", has_cases, "tests/acceptance.yaml or evals/evals.json with real cases is missing")
         dead, nested, missing_toc = [], [], []
         direct_references = set()
         for md in [info["md_path"], *refs]:
@@ -158,14 +158,14 @@ def validate(skill_dir: str | Path, target: str = "auto", *, legacy: bool = Fals
             if md in refs and len(text.splitlines()) > 100 and not re.search(
                     r"目录|Contents|\]\(#", "\n".join(text.splitlines()[:30]), re.I):
                 missing_toc.append(md.name)
-        add("Markdown 链接可达", not dead, ", ".join(dead[:5]))
-        add("引用只深一层", not nested, ", ".join(nested[:4]), "warning")
-        add("长参考文件有目录", not missing_toc, ", ".join(missing_toc[:4]), "warning")
+        add("Markdown links resolve", not dead, ", ".join(dead[:5]))
+        add("references one level deep", not nested, ", ".join(nested[:4]), "warning")
+        add("long references have a contents list", not missing_toc, ", ".join(missing_toc[:4]), "warning")
         leftovers = [str(n) for n, line in enumerate(body.splitlines(), 1)
                      if PLACEHOLDER.search(line) and not re.search(r"禁止|不要|删除占位|不要留|不得|清理占位|示例占位", line)]
         if isinstance(desc, str) and PLACEHOLDER.search(desc):
             leftovers.append("description")
-        add("无占位符残留", not leftovers, ", ".join(leftovers[:5]))
+        add("no placeholders left", not leftovers, ", ".join(leftovers[:5]))
         syntax, no_help, no_handling, secrets, absolute, forbidden = [], [], [], [], [], []
         patterns = [re.compile(s) for s in cfg["security"].get("forbid_patterns", [])]
         for path in files:
@@ -193,25 +193,25 @@ def validate(skill_dir: str | Path, target: str = "auto", *, legacy: bool = Fals
                     absolute.append(location)
                 if ext in RUNNABLE and not line.lstrip().startswith("#") and any(p.search(line) for p in patterns):
                     forbidden.append(location)
-        add("脚本语法", not syntax, ", ".join(syntax[:4]))
-        add("脚本有 --help", not no_help, ", ".join(no_help[:4]), "warning")
-        add("脚本有错误处理", not no_handling, ", ".join(no_handling[:4]), "warning")
-        add("无密钥/凭据", not secrets, ", ".join(secrets[:4]))
-        add("无绝对用户路径", not absolute, ", ".join(absolute[:4]))
-        add("无禁止的脚本模式", not forbidden, ", ".join(forbidden[:4]))
+        add("Script syntax", not syntax, ", ".join(syntax[:4]))
+        add("scripts offer --help", not no_help, ", ".join(no_help[:4]), "warning")
+        add("scripts handle errors", not no_handling, ", ".join(no_handling[:4]), "warning")
+        add("no keys or credentials", not secrets, ", ".join(secrets[:4]))
+        add("no absolute user paths", not absolute, ", ".join(absolute[:4]))
+        add("no forbidden script patterns", not forbidden, ", ".join(forbidden[:4]))
         result.update(name=name, display_name=display, target=target, mode=mode or "portable",
                       references=len(refs), scripts=len(scripts), lines=lines)
     except (OSError, ValueError, re.error, RuntimeError) as exc:
-        add("读取与检查", False, str(exc))
+        add("Read and check", False, str(exc))
     result["ok"] = not result["errors"]
     return result
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="校验开放格式和目标平台的技能结构")
+    parser = argparse.ArgumentParser(description="Validate a skill against the open format and a target platform")
     parser.add_argument("skill_dir")
     parser.add_argument("--target", choices=TARGETS, default="auto")
-    parser.add_argument("--legacy", action="store_true", help="读取旧版顶层 display_name 并提示迁移")
+    parser.add_argument("--legacy", action="store_true", help="read a legacy top-level display_name and suggest migrating it")
     parser.add_argument("--config", type=Path)
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
@@ -223,11 +223,11 @@ def main() -> int:
     if args.json:
         print(json.dumps(result, ensure_ascii=True, indent=2))
     else:
-        print(f"校验 {result['path']}")
+        print(f"Validating {result['path']}")
         for check in result["checks"]:
             mark = "[OK]" if check["ok"] else ("[ERROR]" if check["level"] == "error" else "[WARN]")
             print(f"  {mark} {check['name']}" + (f" — {check['detail']}" if not check["ok"] else ""))
-        print(f"错误 {len(result['errors'])}，警告 {len(result['warnings'])}")
+        print(f"Errors {len(result['errors'])}, warnings {len(result['warnings'])}")
     return 0 if result["ok"] else 1
 
 

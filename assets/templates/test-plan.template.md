@@ -1,16 +1,16 @@
-# {{技能名}}的测试计划
+# Test plan for {{skill name}}
 
-目标版本与平台为 {{版本／平台／模型}}。主要成功条件为 {{用户可核验的业务结果}}。
+The target version and platform are {{version / platform / model}}. The main success condition is {{the business result the user can check}}.
 
-| 用例 ID | 类型 | 脱敏输入或用户原话 | 对照答案及来源 | 证据或断言 |
+| Case ID | Type | De-identified input or verbatim request | Reference answer and its source | Evidence or assertion |
 | --- | --- | --- | --- | --- |
-| {{ID}} | {{功能／触发／边界／回归}} | {{输入路径或原话}} | {{能区分对错的具体事实}} | {{产物或原始观测路径}} |
+| {{ID}} | {{functional / trigger / boundary / regression}} | {{input path or request}} | {{the specific fact that separates right from wrong}} | {{artefact or raw observation path}} |
 
-记录最容易误触发的相邻请求、一个会导致真实业务错误的反例，以及遇到缺失输入时允许的结果。按任务增加其他场景。
+Record the neighbouring request most likely to trigger by mistake, one negative case that would produce a real business error, and the result allowed when input is missing. Add further scenarios according to risk.
 
-## 运行条件
+## Run conditions
 
-- 本轮输出目录、版本和测试数据指纹由验收脚本生成。
-- 对照使用的模型、工具权限、输入、运行次数与排序为 {{实际设计}}。
-- 需要人工核实的事实与负责复核的角色为 {{事实／角色}}。
-- 用例通过条件、重要失败条件及无法观测的部分为 {{事先确定的标准}}。
+- The output directory, version and test-data fingerprints for this round are produced by the acceptance script.
+- The models, tool permissions, inputs, number of runs and ordering used for comparison are {{as designed}}.
+- Facts needing human verification, and the role responsible for them, are {{fact / role}}.
+- The pass condition for a case, the failure that matters most, and anything unobservable are {{settled in advance}}.
