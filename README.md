@@ -105,6 +105,10 @@ The seven cases include a missing link, a Python syntax error, a misspelt assert
 
 Issues and pull requests are welcome. If you find a case where a skill validated cleanly but behaved badly in production, that case is more useful than a feature request — send the input and the expectation.
 
+## Also from this account
+
+[BaseDraft](https://github.com/mumengxun/basedraft) takes the other half of the problem: once a skill has produced a draft, something has to hold the context it was written from and check the result before a human signs it. Same habits — local files, no account, checks you can re-run.
+
 ## Licence
 
 [MIT](LICENSE). The demo companies, people and numbers are fictional.
